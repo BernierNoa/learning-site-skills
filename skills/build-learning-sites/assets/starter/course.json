@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "demo-learning-studio",
-  "revision": 1,
+  "revision": 2,
   "title": "Du terrain aux premiers calculs",
   "description": "Démonstration complète du moteur : moyenne, proportions et limites des résumés.",
   "language": "fr",
@@ -207,7 +207,7 @@
     },
     {
       "id": "proportion",
-      "revision": 1,
+      "revision": 2,
       "title": "Une chance dépend du groupe",
       "objective": "Calculer une proportion dans le bon contexte.",
       "prerequisites": [
@@ -330,6 +330,27 @@
             "Le bon groupe contient tous les matchs à domicile, gagnés ou perdus."
           ],
           "explanation": "On compare les victoires à tous les matchs du contexte domicile.",
+          "reviewLessonId": "condition"
+        },
+        {
+          "id": "ratio-practice-find-error",
+          "revision": 1,
+          "objectiveId": "contexte",
+          "difficulty": 3,
+          "kind": "choice",
+          "prompt": "Trouve la première erreur. Sur 10 matchs, 5 sont à domicile, dont 4 victoires. On veut le taux de victoire à domicile. Étape 1 : retenir les 5 matchs à domicile. Étape 2 : compter leurs 4 victoires. Étape 3 : calculer 4 ÷ 10 × 100 = 40 %. Quelle étape faut-il corriger ?",
+          "options": [
+            "Étape 1 : choisir les matchs à domicile",
+            "Étape 2 : compter les victoires à domicile",
+            "Étape 3 : utiliser 10 comme dénominateur"
+          ],
+          "answer": 2,
+          "hints": [
+            "Vérifie si le groupe reste le même à chaque étape.",
+            "Les deux premières étapes portent sur les matchs à domicile. Quel est leur nombre ?",
+            "Le groupe compte 5 matchs. Il faut calculer 4 ÷ 5 × 100 = 80 %."
+          ],
+          "explanation": "Les étapes 1 et 2 choisissent le bon groupe et ses victoires. La première erreur apparaît à l’étape 3 : 10 compte aussi les matchs à l’extérieur. Il faut diviser par les 5 matchs à domicile : 4 ÷ 5 × 100 = 80 %. Le calcul 4 ÷ 10 = 40 % répond à une autre question : la part des matchs qui sont des victoires à domicile parmi tous les matchs.",
           "reviewLessonId": "condition"
         }
       ],

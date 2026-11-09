@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test the course and source tools
-        run: python3 skills/build-learning-sites/scripts/test_course_tools.py
+      - name: Test the course, source and session tools
+        run: python3 -m unittest discover -s skills/build-learning-sites/scripts -p 'test_*.py'
       - name: Validate the demonstration course
         run: python3 skills/build-learning-sites/scripts/validate_course.py skills/build-learning-sites/assets/starter/course.json --allow-sample
       - name: Check JavaScript syntax

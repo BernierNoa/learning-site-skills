@@ -60,3 +60,7 @@ Un parcours complet est fini lorsque tous les modules annoncés ont leur contenu
 ## Bilan, remédiation et productions ouvertes
 
 Vérifier qu’une erreur sur un objectif reste visible même si le total est bon ; que le lien de remédiation mène à la bonne leçon sans effacer l’essai ; et qu’une case d’auto-évaluation ne valide pas le quiz. Un brouillon doit survivre au rechargement. Après changement de consigne ou de critères, il reste dans l’historique et ne remplit pas automatiquement le nouveau défi.
+
+## Fonctions d’accompagnement choisies
+
+Si retenues, vérifier : sélection contextuelle encore valide et aide réellement disponible ; raccourci qui ne devient pas une compétence fictive ; séance sans prérequis oublié ni exercice tronqué ; première erreur unique dans un raisonnement ; notes conservées et supprimables ; comparaison avant/après sans mélange de conditions ou d’aides. Une fonction seulement décrite dans le skill ne doit pas être annoncée comme déjà implémentée dans le starter.

@@ -70,3 +70,5 @@ Le quiz possède un seuil configurable, mais n’est pas présenté comme une ce
 ## Après le score
 
 Utiliser le [bilan par objectif et la remédiation](evidence-and-remediation.md) pour choisir la prochaine aide. Pour un projet ou une réponse libre, choisir une grille de critères et un évaluateur honnêtement annoncé. Le défi ouvert du starter est une auto-évaluation locale ; il ne modifie pas le score du quiz.
+
+Pour les compétences de raisonnement, prévoir si utile un exercice de [recherche d’erreur](notebook-error-hunting-and-progress.md). Une comparaison de départ et de fin doit porter sur des objectifs et conditions comparables, avec des cas nouveaux et les aides visibles ; ne pas confondre progression d’un score et évolution générale du niveau.

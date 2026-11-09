@@ -24,6 +24,8 @@ Le nombre de documents ne fixe pas le nombre de modules. Les questions sur le bu
 - Bilan par objectif et retour direct à la leçon utile après une erreur.
 - Défis ouverts facultatifs, avec brouillon sauvegardé et grille d’auto-évaluation explicite.
 - Consignes pour des retours actifs et un transfert au-delà de la première séance.
+- Aide « Je bloque ici », raccourcis sur des acquis vérifiés et séances selon le temps disponible.
+- Recherche d’erreurs, carnet personnel et comparaison avant/après sur des cas nouveaux.
 - Distinction entre lecture, pratique, réussite avec aide et réussite sans aide.
 - Conservation des résultats lors des changements de questions, sans réinterpréter les anciens index.
 - Interface responsive, navigation clavier, contrastes et mouvement réduit.
@@ -31,6 +33,8 @@ Le nombre de documents ne fixe pas le nombre de modules. Les questions sur le bu
 - Starter statique fonctionnel et outils Python sans dépendance de paquet externe.
 
 Les documents d’un utilisateur ne sont pas automatiquement publiés : l’inventaire et les textes extraits restent des fichiers de travail. La mise en ligne dépend de la demande et des accès réellement disponibles.
+
+Les six ajouts guident la conception, selon l’utilité et la taille du parcours. Le starter fournit un exercice « trouve l’erreur » et le dépôt fournit un planificateur de séances utilisable. Le tuteur contextuel, les raccourcis de parcours, le carnet transversal et le bilan avant/après sont des fonctions à développer dans le site demandé ; ils ne sont pas annoncés comme déjà présents dans la démonstration.
 
 ## Installer dans Codex
 
@@ -65,7 +69,7 @@ Le skill ne fixe ni huit modules, ni cinq questions, ni le football comme analog
 
 ## Ressources
 
-Le guide principal renvoie à treize références ciblées : entretien et échelle, corpus de sources, parcours, pédagogie, évaluation, interface, contrat de contenu, implémentation, qualité, mathématiques, preuves et remédiation, révisions et scénarios.
+Le guide principal renvoie à seize références ciblées, à lire seulement selon le besoin : entretien et échelle, corpus de sources, parcours, pédagogie, évaluation, interface, contrat de contenu, implémentation, qualité, mathématiques, preuves et remédiation, révisions, aide contextuelle, séances, carnet et progrès, scénarios.
 
 Le starter contient deux modules de démonstration complets. Il propose des leçons, des expériences, une banque d’exercices, des quiz et un stockage versionné. Son contenu est explicitement marqué comme exemple. Pour un projet réel, l’adapter plutôt que publier la démonstration comme le cours demandé.
 
@@ -88,16 +92,25 @@ python3 skills/build-learning-sites/scripts/inventory_sources.py \
 
 Pour les PDF, l’extraction utilise `pdfinfo` et `pdftotext` uniquement s’ils sont déjà disponibles. Aucun outil n’est installé automatiquement, aucun OCR n’est prétendu réalisé et aucun document n’est envoyé en ligne par ce script. L’extraction n’est pas comptée comme lecture.
 
+### Préparer une séance courte
+
+```bash
+python3 skills/build-learning-sites/scripts/plan_session.py \
+  skills/build-learning-sites/assets/session-plan.example.json --minutes 10
+```
+
+L’outil ordonne les unités et leurs prérequis, puis retient un début de parcours cohérent dans le budget estimé. Il ne coupe pas les activités, ne valide pas de compétence et n’envoie aucune notification. `--target` cible une unité, `--completed` indique une unité déjà terminée et `--output` écrit dans un nouveau fichier sans écrasement. Ces trois options sont facultatives ; les deux premières sont répétables. Le [guide des séances](skills/build-learning-sites/references/paths-and-sessions.md) décrit le format et les limites.
+
 ## Vérifier
 
 ```bash
-python3 skills/build-learning-sites/scripts/test_course_tools.py
+python3 -m unittest discover -s skills/build-learning-sites/scripts -p 'test_*.py'
 python3 skills/build-learning-sites/scripts/validate_course.py \
   skills/build-learning-sites/assets/starter/course.json --allow-sample
 node --check skills/build-learning-sites/assets/starter/app.js
 ```
 
-Les tests couvrent notamment les références d’objectifs et de sources, les cycles de prérequis, les réponses incohérentes, les petits et grands formats, l’inventaire et les écritures non destructives. Des essais navigateur du starter vérifient également l’adaptation, les indices, la reprise, la mise à jour du contenu et les vues responsive. Une validation structurelle ne constitue pas une preuve de vérité scientifique ou une certification d’accessibilité.
+Les 40 tests couvrent notamment les références d’objectifs et de sources, les cycles de prérequis, les réponses incohérentes, les petits et grands formats, l’inventaire, les budgets de séance et les écritures non destructives. Des essais navigateur du starter vérifient également l’adaptation, les indices, la reprise, la mise à jour du contenu et les vues responsive. Une validation structurelle ne constitue pas une preuve de vérité scientifique ou une certification d’accessibilité.
 
 ## Origine
 

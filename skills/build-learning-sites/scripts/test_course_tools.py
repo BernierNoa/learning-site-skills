@@ -24,7 +24,7 @@ class CourseToolsTests(unittest.TestCase):
     def test_complete_sample_is_valid_when_explicit(self):
         result = self.valid()
         self.assertTrue(result["valid"], result["errors"])
-        self.assertEqual(result["questionCount"], 12)
+        self.assertEqual(result["questionCount"], 13)
 
     def test_demo_is_not_silently_shipped_as_real_course(self):
         self.assertFalse(validate_course(self.course)["valid"])

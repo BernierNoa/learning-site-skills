@@ -38,6 +38,9 @@ Lire seulement ce qui s’applique ; ne pas charger tout le dossier d’un coup.
 | Concevoir les questions, la difficulté et les preuves de compréhension | [Évaluation et adaptation](references/assessment.md) |
 | Passer d’un score à une aide ciblée ou à un défi ouvert | [Preuves et remédiation](references/evidence-and-remediation.md) |
 | Prévoir les retours et vérifier le transfert au-delà d’une séance | [Révisions et consolidation](references/retention-and-review.md) |
+| Aider sur un passage précis avec un bouton « Je bloque ici » | [Aide contextuelle](references/contextual-help.md) |
+| Proposer des raccourcis et des séances selon le temps disponible | [Parcours et séances](references/paths-and-sessions.md) |
+| Concevoir recherche d’erreurs, carnet et comparaison des progrès | [Carnet et progrès](references/notebook-error-hunting-and-progress.md) |
 | Choisir la direction visuelle, les composants et l’accessibilité | [Interface](references/interface.md) |
 | Définir le format du contenu et les évolutions de progression | [Contrat de données](references/content-contract.md) |
 | Créer les interactions, le stockage et l’intégration technique | [Implémentation](references/implementation.md) |
@@ -81,6 +84,12 @@ Adapter cette structure au sujet. Ne pas obliger à cliquer quatre onglets ou à
 - Si la rétention compte, prévoir des retours actifs facultatifs et des cas nouveaux, sans notifications ou calendrier ajoutés automatiquement.
 - Retirer progressivement l’aide pour vérifier le transfert. Une réponse obtenue après lecture de la solution reste une réussite **accompagnée**.
 
+### Accompagnement à retenir selon le besoin
+
+Prévoir, lorsque cela sert le parcours : aide sur un passage précis, raccourcis sur des acquis vérifiés, séances proportionnées au temps disponible, recherche d’erreurs, carnet personnel et comparaison sur de nouvelles situations. Garder ces fonctions facultatives et adaptées à l’échelle ; une petite notion n’a pas besoin d’une plateforme complète.
+
+Leur présentation doit correspondre à une capacité réelle. Une aide rédigée n’est pas un tuteur génératif ; un brouillon n’est pas un carnet transversal ; un prétest et un test final non comparables ne mesurent pas un gain fiable. Lire les références correspondantes pour les critères et les vérifications.
+
 ### 4. Construire une interface qui laisse apprendre
 
 Choisir une direction visuelle adulte ou enfantine selon le public, pas selon le mot « ludique ». Définir des jetons de couleur, typographie, espacements et états. Dans un site existant, réutiliser ses jetons et composants. Donner aux explications un corps lisible, une largeur mesurée et des commandes suffisamment grandes.
@@ -119,6 +128,8 @@ Pour le moteur : navigation directe, retour, actualisation, reprise, nouveau qui
 ```bash
 python3 <skill>/scripts/validate_course.py <projet>/course.json
 ```
+
+Pour des séances courtes, le helper facultatif `scripts/plan_session.py` et son exemple de plan ordonnent les unités selon leurs dépendances et un budget estimé. Ils ne marquent pas les activités terminées et ne programment aucune notification.
 
 La validation structurelle ne prouve ni la vérité scientifique ni la conformité d’accessibilité. Vérifier les raisonnements et le rendu réel avec les outils disponibles ; préciser les limites de vérification.
 

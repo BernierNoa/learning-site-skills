@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-seances",
+  "description": "Estimations de démonstration pour les deux modules du starter, à adapter au public réel.",
+  "samplePlan": true,
+  "units": [
+    {"id": "moyenne-idee", "title": "Comprendre le partage et les limites de la moyenne", "minutes": 3, "requires": []},
+    {"id": "moyenne-labo", "title": "Manipuler les buts dans le laboratoire", "minutes": 3, "requires": ["moyenne-idee"]},
+    {"id": "moyenne-pratique", "title": "Essayer les exercices de moyenne", "minutes": 4, "requires": ["moyenne-labo"]},
+    {"id": "moyenne-check", "title": "Vérifier avec le quiz et le défi ouvert", "minutes": 5, "requires": ["moyenne-pratique"]},
+    {"id": "proportion-idee", "title": "Choisir le groupe et comprendre les pourcentages", "minutes": 4, "requires": ["moyenne-check"]},
+    {"id": "proportion-labo", "title": "Explorer les proportions dans le laboratoire", "minutes": 3, "requires": ["proportion-idee"]},
+    {"id": "proportion-pratique", "title": "Calculer et rechercher une erreur", "minutes": 5, "requires": ["proportion-labo"]},
+    {"id": "proportion-check", "title": "Faire le quiz puis expliquer une comparaison", "minutes": 5, "requires": ["proportion-pratique"]}
+  ]
+}

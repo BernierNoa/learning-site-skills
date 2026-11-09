@@ -64,3 +64,7 @@ Partir des préférences et du niveau déclaré ; observer ensuite les résultat
 Proposer régulièrement un choix simple : « Un autre exemple ? Une explication plus visuelle ? Un défi ? » Ne pas interrompre chaque réponse avec une enquête.
 
 Si un long parcours ne tient pas en une passe de travail, garder un état de couverture et des fichiers intermédiaires cohérents. Compléter les modules annoncés dans le périmètre autorisé, ou signaler concrètement ce qui reste à lire et à produire. Ne pas confondre limite de contexte et autorisation de livrer un parcours incomplet comme complet.
+
+## Utiliser les préférences dans les fonctions du parcours
+
+Selon le but et le temps déclaré, choisir parmi [raccourcis et séances](paths-and-sessions.md), [aide sur un passage](contextual-help.md) et [carnet ou comparaison de progrès](notebook-error-hunting-and-progress.md). Demander uniquement les préférences qui changent le produit ; ne pas ajouter six fonctions systématiques à une seule petite notion.
