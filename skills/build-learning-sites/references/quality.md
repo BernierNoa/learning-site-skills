@@ -56,3 +56,7 @@ Préserver les données et le fonctionnement des services hors périmètre. Ne p
 ## 6. Critère de fin
 
 Un parcours complet est fini lorsque tous les modules annoncés ont leur contenu réel, leurs activités prévues et leurs corrections ; que les parcours critiques fonctionnent ; et que le résultat est livré à l’endroit demandé. Si une limite subsiste, la nommer concrètement sans la masquer derrière une liste de tests réussis.
+
+## Bilan, remédiation et productions ouvertes
+
+Vérifier qu’une erreur sur un objectif reste visible même si le total est bon ; que le lien de remédiation mène à la bonne leçon sans effacer l’essai ; et qu’une case d’auto-évaluation ne valide pas le quiz. Un brouillon doit survivre au rechargement. Après changement de consigne ou de critères, il reste dans l’historique et ne remplit pas automatiquement le nouveau défi.

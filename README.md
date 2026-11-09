@@ -21,6 +21,9 @@ Le nombre de documents ne fixe pas le nombre de modules. Les questions sur le bu
 - Explications accessibles, analogies pertinentes et exemples décomposés.
 - Expériences interactives, exercices progressifs, indices et corrections expliquées.
 - Difficulté ajustable selon les réponses et choix manuel des niveaux.
+- Bilan par objectif et retour direct à la leçon utile après une erreur.
+- Défis ouverts facultatifs, avec brouillon sauvegardé et grille d’auto-évaluation explicite.
+- Consignes pour des retours actifs et un transfert au-delà de la première séance.
 - Distinction entre lecture, pratique, réussite avec aide et réussite sans aide.
 - Conservation des résultats lors des changements de questions, sans réinterpréter les anciens index.
 - Interface responsive, navigation clavier, contrastes et mouvement réduit.
@@ -62,7 +65,7 @@ Le skill ne fixe ni huit modules, ni cinq questions, ni le football comme analog
 
 ## Ressources
 
-Le guide principal renvoie à onze références ciblées : entretien et échelle, corpus de sources, parcours, pédagogie, évaluation, interface, contrat de contenu, implémentation, qualité, mathématiques et scénarios.
+Le guide principal renvoie à treize références ciblées : entretien et échelle, corpus de sources, parcours, pédagogie, évaluation, interface, contrat de contenu, implémentation, qualité, mathématiques, preuves et remédiation, révisions et scénarios.
 
 Le starter contient deux modules de démonstration complets. Il propose des leçons, des expériences, une banque d’exercices, des quiz et un stockage versionné. Son contenu est explicitement marqué comme exemple. Pour un projet réel, l’adapter plutôt que publier la démonstration comme le cours demandé.
 

@@ -176,5 +176,51 @@ class SourceAndScalingTests(unittest.TestCase):
             self.assertEqual(item["reviewStatus"], "not-reviewed")
 
 
+class RemediationAndTransferTests(unittest.TestCase):
+    def setUp(self):
+        self.course = json.loads(SAMPLE.read_text(encoding="utf-8"))
+
+    def valid(self):
+        return validate_course(self.course, allow_sample=True)
+
+    def test_lesson_cannot_claim_an_unknown_objective(self):
+        self.course["modules"][0]["lessons"][0]["objectiveIds"] = ["absent"]
+        self.assertFalse(self.valid()["valid"])
+
+    def test_remediation_must_target_a_lesson_in_the_same_module(self):
+        self.course["modules"][0]["quiz"][0]["reviewLessonId"] = "cent"
+        self.assertTrue(any("remédiation inconnue" in e for e in self.valid()["errors"]))
+
+    def test_transfer_requires_observable_nonempty_criteria(self):
+        for criteria in [[], None, [""], [42]]:
+            with self.subTest(criteria=criteria):
+                self.course["modules"][0]["transferTask"]["criteria"] = criteria
+                self.assertFalse(self.valid()["valid"])
+
+    def test_transfer_requires_an_explained_example(self):
+        del self.course["modules"][0]["transferTask"]["exampleAnswer"]
+        self.assertFalse(self.valid()["valid"])
+
+    def test_transfer_duplicate_criteria_are_rejected(self):
+        self.course["modules"][0]["transferTask"]["criteria"] = ["Je justifie.", "Je justifie."]
+        self.assertFalse(self.valid()["valid"])
+
+    def test_transfer_revision_is_a_positive_integer(self):
+        for revision in [0, True, "1"]:
+            with self.subTest(revision=revision):
+                self.course["modules"][0]["transferTask"]["revision"] = revision
+                self.assertFalse(self.valid()["valid"])
+
+    def test_existing_courses_can_omit_all_new_optional_features(self):
+        for m in self.course["modules"]:
+            m.pop("transferTask", None)
+            for lesson in m["lessons"]:
+                lesson.pop("objectiveIds", None)
+            for bank in ["practice", "quiz"]:
+                for q in m[bank]:
+                    q.pop("reviewLessonId", None)
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+
+
 if __name__ == "__main__":
     unittest.main()

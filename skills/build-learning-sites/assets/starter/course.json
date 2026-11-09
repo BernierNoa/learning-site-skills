@@ -37,7 +37,10 @@
               "Partager : 9 ÷ 3 = 3."
             ],
             "result": "La moyenne est de 3 buts par match."
-          }
+          },
+          "objectiveIds": [
+            "calculer"
+          ]
         },
         {
           "id": "limites",
@@ -51,7 +54,10 @@
               "Un vélo est disponible seulement dans un cas sur deux."
             ],
             "result": "Deux vélos en moyenne ne signifient pas deux vélos garantis."
-          }
+          },
+          "objectiveIds": [
+            "interpreter"
+          ]
         }
       ],
       "vocabulary": [
@@ -85,7 +91,8 @@
             "Additionne 2 et 4 puis divise par deux.",
             "Le total est 6 : 6 ÷ 2 = 3."
           ],
-          "explanation": "Six buts répartis sur deux matchs donnent une moyenne de trois."
+          "explanation": "Six buts répartis sur deux matchs donnent une moyenne de trois.",
+          "reviewLessonId": "partager"
         },
         {
           "id": "mean-practice-two",
@@ -102,7 +109,8 @@
             "Le total vaut 9, pour trois relevés.",
             "9 ÷ 3 = 3 vélos."
           ],
-          "explanation": "La moyenne vaut trois vélos ; les valeurs observées peuvent être différentes."
+          "explanation": "La moyenne vaut trois vélos ; les valeurs observées peuvent être différentes.",
+          "reviewLessonId": "partager"
         },
         {
           "id": "mean-practice-three",
@@ -122,7 +130,8 @@
             "Calcule (0 + 4) ÷ 2, puis regarde le cas vide.",
             "La moyenne vaut 2, mais la moitié des situations ont 0 vélo."
           ],
-          "explanation": "La moyenne est positive même si la station est vide la moitié du temps."
+          "explanation": "La moyenne est positive même si la station est vide la moitié du temps.",
+          "reviewLessonId": "limites"
         }
       ],
       "quiz": [
@@ -141,7 +150,8 @@
             "Il y a six buts sur deux matchs.",
             "6 ÷ 2 = 3."
           ],
-          "explanation": "Six buts sur deux matchs : trois en moyenne."
+          "explanation": "Six buts sur deux matchs : trois en moyenne.",
+          "reviewLessonId": "partager"
         },
         {
           "id": "mean-quiz-two",
@@ -158,7 +168,8 @@
             "La somme vaut douze, pour quatre valeurs.",
             "12 ÷ 4 = 3."
           ],
-          "explanation": "La somme de douze vélos partagée sur quatre observations donne trois."
+          "explanation": "La somme de douze vélos partagée sur quatre observations donne trois.",
+          "reviewLessonId": "partager"
         },
         {
           "id": "mean-quiz-three",
@@ -178,9 +189,21 @@
             "Certaines valeurs peuvent être inférieures ou supérieures.",
             "Une moyenne de deux n’empêche pas un cas à zéro."
           ],
-          "explanation": "La moyenne n’est ni une borne ni une promesse sur une arrivée particulière."
+          "explanation": "La moyenne n’est ni une borne ni une promesse sur une arrivée particulière.",
+          "reviewLessonId": "limites"
         }
-      ]
+      ],
+      "transferTask": {
+        "id": "choisir-une-station",
+        "revision": 1,
+        "prompt": "Une station A a toujours 2 vélos. Une station B alterne entre 0 et 4 vélos, aussi souvent. Un ami dit : « Même moyenne, donc même disponibilité. » Expliquez avec vos mots ce qui ne va pas dans son raisonnement.",
+        "criteria": [
+          "Je calcule ou justifie la moyenne de chaque station.",
+          "Je distingue la moyenne des situations réellement possibles.",
+          "Je précise quelle station est vide plus souvent et pourquoi."
+        ],
+        "exampleAnswer": "A a une moyenne de 2 vélos ; B aussi, puisque (0 + 4) ÷ 2 = 2. Mais A n’est jamais vide dans cet exemple, alors que B l’est une fois sur deux. La même moyenne ne donne donc pas la même chance de trouver un vélo."
+      }
     },
     {
       "id": "proportion",
@@ -213,7 +236,10 @@
               "Calculer : 4 ÷ 5 × 100 = 80."
             ],
             "result": "La fréquence observée est de 80 %."
-          }
+          },
+          "objectiveIds": [
+            "proportion"
+          ]
         },
         {
           "id": "condition",
@@ -227,7 +253,10 @@
               "Calculer 4 ÷ 5, pas 4 ÷ 10."
             ],
             "result": "80 % à domicile. Cela ne garantit pas le prochain résultat."
-          }
+          },
+          "objectiveIds": [
+            "contexte"
+          ]
         }
       ],
       "vocabulary": [
@@ -261,7 +290,8 @@
             "Calcule 1 ÷ 2 × 100.",
             "0,5 × 100 = 50 %."
           ],
-          "explanation": "Une victoire sur deux correspond à cinquante pour cent."
+          "explanation": "Une victoire sur deux correspond à cinquante pour cent.",
+          "reviewLessonId": "cent"
         },
         {
           "id": "ratio-practice-two",
@@ -278,7 +308,8 @@
             "3 ÷ 5 = 0,6.",
             "0,6 × 100 = 60 %."
           ],
-          "explanation": "La proportion est de trois cinquièmes, soit soixante pour cent."
+          "explanation": "La proportion est de trois cinquièmes, soit soixante pour cent.",
+          "reviewLessonId": "cent"
         },
         {
           "id": "ratio-practice-three",
@@ -298,7 +329,8 @@
             "Il faut conserver les défaites du contexte aussi.",
             "Le bon groupe contient tous les matchs à domicile, gagnés ou perdus."
           ],
-          "explanation": "On compare les victoires à tous les matchs du contexte domicile."
+          "explanation": "On compare les victoires à tous les matchs du contexte domicile.",
+          "reviewLessonId": "condition"
         }
       ],
       "quiz": [
@@ -317,7 +349,8 @@
             "2 ÷ 5 = 0,4.",
             "0,4 × 100 = 40 %."
           ],
-          "explanation": "Deux cinquièmes correspondent à quarante pour cent."
+          "explanation": "Deux cinquièmes correspondent à quarante pour cent.",
+          "reviewLessonId": "cent"
         },
         {
           "id": "ratio-quiz-two",
@@ -334,7 +367,8 @@
             "Le calcul est 4 ÷ 5 × 100.",
             "La proportion vaut 80 %."
           ],
-          "explanation": "Le dénominateur est cinq, pas dix, car le contexte est domicile."
+          "explanation": "Le dénominateur est cinq, pas dix, car le contexte est domicile.",
+          "reviewLessonId": "condition"
         },
         {
           "id": "ratio-quiz-three",
@@ -354,9 +388,21 @@
             "Le groupe ne contient que deux exemples.",
             "2 ÷ 2 = 100 %, mais deux observations ne garantissent pas les suivantes."
           ],
-          "explanation": "Le calcul est correct, mais un petit groupe laisse beaucoup d’incertitude."
+          "explanation": "Le calcul est correct, mais un petit groupe laisse beaucoup d’incertitude.",
+          "reviewLessonId": "condition"
         }
-      ]
+      ],
+      "transferTask": {
+        "id": "comparer-deux-groupes",
+        "revision": 1,
+        "prompt": "Une équipe gagne 6 matchs à domicile sur 10 et 2 à l’extérieur sur 5. Un ami compare seulement 6 et 2 pour juger les taux de réussite. Que faut-il lui faire calculer, et pourquoi ?",
+        "criteria": [
+          "Je nomme le total de matchs de chaque groupe.",
+          "Je calcule les deux proportions ou pourcentages.",
+          "Je distingue les nombres de victoires des taux de réussite."
+        ],
+        "exampleAnswer": "Il faut comparer 6 ÷ 10 = 60 % à domicile et 2 ÷ 5 = 40 % à l’extérieur. Les groupes n’ont pas la même taille : comparer seulement les victoires ne compare pas les proportions. Ces fréquences observées ne garantissent pas le prochain match."
+      }
     }
   ]
 }

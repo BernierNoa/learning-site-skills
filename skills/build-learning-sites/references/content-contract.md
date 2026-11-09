@@ -80,3 +80,27 @@ Conserver le minimum utile. Le starter conserve au plus les vingt dernières ten
 La racine peut déclarer `sources: [{ "id": "cours-a", "title": "Titre du document", "pageCount": 120 }]`. `pageCount` est omis si inconnu ; `url` peut contenir un lien http(s) autorisé. Ne pas y placer des chemins privés automatiquement.
 
 Une leçon peut ajouter `sourceRefs: [{ "sourceId": "cours-a", "fromPage": 12, "toPage": 18 }]`, ou une `section` si une pagination fiable n’est pas disponible. Le validateur vérifie les sources et les bornes ; il ne peut pas vérifier que le passage a réellement été lu. Le starter affiche les titres et localisations sans republier les PDF.
+
+## Aide ciblée et objectifs observés
+
+Une leçon peut déclarer `objectiveIds: ["calculer"]`, avec uniquement des objectifs du module. Une question peut déclarer `reviewLessonId: "partager"`, qui doit nommer une leçon du même module. Le moteur propose alors un lien direct après une erreur ou une réponse aidée, par exemple `#module/moyenne/cours/partager`.
+
+Le bilan détaille les observations par objectif sur l’essai courant. Les réponses aidées restent distinctes ; une bonne note globale n’est pas transformée en maîtrise de tous les objectifs.
+
+## Tâche ouverte facultative
+
+Un module peut déclarer :
+
+```json
+{
+  "transferTask": {
+    "id": "justifier-une-decision",
+    "revision": 1,
+    "prompt": "Expliquez votre décision sur ce nouveau cas.",
+    "criteria": ["Je nomme l’information utile.", "Je justifie la limite de ma conclusion."],
+    "exampleAnswer": "Un exemple de raisonnement possible, clairement annoncé comme tel."
+  }
+}
+```
+
+Le brouillon et les cases sont une auto-évaluation, indépendante du score du quiz. Le moteur conserve la consultation de l’exemple. La signature du défi comprend sa consigne, ses critères et son exemple : un changement conserve jusqu’à cinq anciens brouillons sans les réinterpréter contre la nouvelle tâche. Cette fonctionnalité reste facultative, notamment pour une micro-notion.

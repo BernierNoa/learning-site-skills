@@ -94,7 +94,7 @@ def validate_course(course, allow_sample=False):
     for mi, raw in enumerate(module_list):
         path = f"course.modules[{mi}]"
         m = obj(raw, path)
-        fields(m, {"id", "revision", "title", "objective", "prerequisites", "objectives", "lessons", "vocabulary", "activity", "practice", "quiz"}, path)
+        fields(m, {"id", "revision", "title", "objective", "prerequisites", "objectives", "lessons", "vocabulary", "activity", "practice", "quiz", "transferTask"}, path)
         mid = ident(m.get("id"), f"{path}.id")
         if mid in module_ids:
             fail(f"{path}.id", "module dupliqué")
@@ -127,7 +127,7 @@ def validate_course(course, allow_sample=False):
         for li, raw_l in enumerate(array(m.get("lessons"), f"{path}.lessons", 1)):
             lp = f"{path}.lessons[{li}]"
             lesson = obj(raw_l, lp)
-            fields(lesson, {"id", "title", "explanation", "example", "sourceRefs"}, lp)
+            fields(lesson, {"id", "title", "explanation", "example", "sourceRefs", "objectiveIds"}, lp)
             lid = ident(lesson.get("id"), f"{lp}.id")
             if lid in lessons:
                 fail(f"{lp}.id", "leçon dupliquée")
@@ -135,6 +135,9 @@ def validate_course(course, allow_sample=False):
                 lessons.add(lid)
             for key in ("title", "explanation"):
                 text(lesson.get(key), f"{lp}.{key}")
+            for oi, oid in enumerate(array(lesson.get("objectiveIds", []), f"{lp}.objectiveIds")):
+                if not isinstance(oid, str) or oid not in objectives:
+                    fail(f"{lp}.objectiveIds[{oi}]", "objectif inconnu dans ce module")
             for ri, raw_ref in enumerate(array(lesson.get("sourceRefs", []), f"{lp}.sourceRefs")):
                 rp = f"{lp}.sourceRefs[{ri}]"
                 ref = obj(raw_ref, rp)
@@ -188,7 +191,9 @@ def validate_course(course, allow_sample=False):
             for qi, raw_q in enumerate(array(m.get(bank), f"{path}.{bank}", 1)):
                 qp = f"{path}.{bank}[{qi}]"
                 q = obj(raw_q, qp)
-                fields(q, {"id", "revision", "objectiveId", "difficulty", "kind", "prompt", "answer", "tolerance", "unit", "options", "hints", "explanation"}, qp)
+                fields(q, {"id", "revision", "objectiveId", "difficulty", "kind", "prompt", "answer", "tolerance", "unit", "options", "hints", "explanation", "reviewLessonId"}, qp)
+                if "reviewLessonId" in q and (not isinstance(q["reviewLessonId"], str) or q["reviewLessonId"] not in lessons):
+                    fail(f"{qp}.reviewLessonId", "leçon de remédiation inconnue dans ce module")
                 qid = ident(q.get("id"), f"{qp}.id")
                 if qid in question_ids:
                     fail(f"{qp}.id", "identifiant de question déjà utilisé")
@@ -233,6 +238,19 @@ def validate_course(course, allow_sample=False):
                             fail(f"{qp}.{key}", "champ numérique incompatible avec un choix")
                 else:
                     fail(f"{qp}.kind", "number ou choice requis")
+        if "transferTask" in m:
+            tp = f"{path}.transferTask"
+            task = obj(m["transferTask"], tp)
+            fields(task, {"id", "revision", "prompt", "criteria", "exampleAnswer"}, tp)
+            ident(task.get("id"), f"{tp}.id")
+            revision(task.get("revision"), f"{tp}.revision")
+            text(task.get("prompt"), f"{tp}.prompt")
+            text(task.get("exampleAnswer"), f"{tp}.exampleAnswer")
+            criteria = array(task.get("criteria"), f"{tp}.criteria", 1)
+            for ci, criterion in enumerate(criteria):
+                text(criterion, f"{tp}.criteria[{ci}]")
+            if len({x for x in criteria if isinstance(x, str)}) != len(criteria):
+                fail(f"{tp}.criteria", "critères d’auto-évaluation dupliqués")
         if objectives - covered:
             fail(f"{path}.quiz", "objectifs non évalués : " + ", ".join(sorted(objectives - covered)))
 

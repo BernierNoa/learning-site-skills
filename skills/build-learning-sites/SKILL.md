@@ -36,6 +36,8 @@ Lire seulement ce qui s’applique ; ne pas charger tout le dossier d’un coup.
 | Définir les objectifs, dépendances et modules | [Parcours et niveaux](references/curriculum.md) |
 | Écrire pour débutants, analogies, indices et erreurs | [Pédagogie](references/pedagogy.md) |
 | Concevoir les questions, la difficulté et les preuves de compréhension | [Évaluation et adaptation](references/assessment.md) |
+| Passer d’un score à une aide ciblée ou à un défi ouvert | [Preuves et remédiation](references/evidence-and-remediation.md) |
+| Prévoir les retours et vérifier le transfert au-delà d’une séance | [Révisions et consolidation](references/retention-and-review.md) |
 | Choisir la direction visuelle, les composants et l’accessibilité | [Interface](references/interface.md) |
 | Définir le format du contenu et les évolutions de progression | [Contrat de données](references/content-contract.md) |
 | Créer les interactions, le stockage et l’intégration technique | [Implémentation](references/implementation.md) |
@@ -74,6 +76,9 @@ Adapter cette structure au sujet. Ne pas obliger à cliquer quatre onglets ou à
 - Proposer des indices gradués : repère → méthode → étapes → solution. Une aide doit servir la question présente, pas répéter « réfléchis bien ».
 - Après une erreur, expliquer le raisonnement et la confusion probable ; permettre de réessayer avec un nouvel exemple.
 - Proposer une difficulté progressive et un choix manuel. Décrire honnêtement la règle d’adaptation ; un mécanisme « deux réussites, puis plus difficile » n’est pas un diagnostic scientifique du niveau.
+- Ne pas se contenter du score global : identifier les objectifs à reprendre, les réussites accompagnées et les réponses autonomes observées. Relier les difficultés aux leçons utiles sans verrouiller tout le parcours.
+- Pour une compétence qui exige de produire ou d’expliquer, proposer un défi ouvert avec des critères explicites ; ne pas prétendre noter un texte libre sans évaluateur adapté.
+- Si la rétention compte, prévoir des retours actifs facultatifs et des cas nouveaux, sans notifications ou calendrier ajoutés automatiquement.
 - Retirer progressivement l’aide pour vérifier le transfert. Une réponse obtenue après lecture de la solution reste une réussite **accompagnée**.
 
 ### 4. Construire une interface qui laisse apprendre

@@ -66,3 +66,7 @@ Récompenser une première découverte, une pratique régulière volontaire, une
 Le starter calcule un score sur le dernier essai terminé et distingue les bonnes réponses aidées des bonnes réponses indépendantes. Les exercices adaptatifs montent après deux réussites indépendantes et redescendent après une erreur. La consultation d’une solution ne déclenche pas une montée de niveau. Le niveau manuel reste disponible.
 
 Le quiz possède un seuil configurable, mais n’est pas présenté comme une certification. Une question de la banque peut être revue ; ne pas présenter cela comme un examen sécurisé ou un ensemble infini d’exercices nouveaux.
+
+## Après le score
+
+Utiliser le [bilan par objectif et la remédiation](evidence-and-remediation.md) pour choisir la prochaine aide. Pour un projet ou une réponse libre, choisir une grille de critères et un évaluateur honnêtement annoncé. Le défi ouvert du starter est une auto-évaluation locale ; il ne modifie pas le score du quiz.
