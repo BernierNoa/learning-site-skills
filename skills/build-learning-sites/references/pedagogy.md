@@ -1,5 +1,7 @@
 # Rendre une idée accessible sans la déformer
 
+Quand la personne ne sait pas ce qu’on attend dans un exercice, utiliser [le décodage des consignes](exam-and-instructions.md#apprendre-ce-que-demande-le-verbe) avant de réexpliquer toute la notion. Une réponse de calcul peut être juste mais insuffisante pour une demande de justification.
+
 ## La boucle d’une micro-leçon
 
 1. **Situation** : une question que la personne peut se représenter.

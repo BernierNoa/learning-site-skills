@@ -41,6 +41,11 @@ Lire seulement ce qui s’applique ; ne pas charger tout le dossier d’un coup.
 | Aider sur un passage précis avec un bouton « Je bloque ici » | [Aide contextuelle](references/contextual-help.md) |
 | Proposer des raccourcis et des séances selon le temps disponible | [Parcours et séances](references/paths-and-sessions.md) |
 | Concevoir recherche d’erreurs, carnet et comparaison des progrès | [Carnet et progrès](references/notebook-error-hunting-and-progress.md) |
+| Préparer une épreuve et apprendre à décoder ses consignes | [Examens et consignes](references/exam-and-instructions.md) |
+| Retrouver une explication avec les mots de l’apprenant | [Recherche dans le parcours](references/learner-search.md) |
+| Mettre à jour des PDF et repérer les contenus concernés | [Évolution des sources](references/source-updates.md) |
+| Produire des fiches et prévoir le hors connexion | [Apprentissage à emporter](references/portable-learning.md) |
+| Prévisualiser, relire et préparer les contenus côté enseignant | [Espace de préparation](references/teacher-workspace.md) |
 | Choisir la direction visuelle, les composants et l’accessibilité | [Interface](references/interface.md) |
 | Définir le format du contenu et les évolutions de progression | [Contrat de données](references/content-contract.md) |
 | Créer les interactions, le stockage et l’intégration technique | [Implémentation](references/implementation.md) |
@@ -89,6 +94,10 @@ Adapter cette structure au sujet. Ne pas obliger à cliquer quatre onglets ou à
 Prévoir, lorsque cela sert le parcours : aide sur un passage précis, raccourcis sur des acquis vérifiés, séances proportionnées au temps disponible, recherche d’erreurs, carnet personnel et comparaison sur de nouvelles situations. Garder ces fonctions facultatives et adaptées à l’échelle ; une petite notion n’a pas besoin d’une plateforme complète.
 
 Leur présentation doit correspondre à une capacité réelle. Une aide rédigée n’est pas un tuteur génératif ; un brouillon n’est pas un carnet transversal ; un prétest et un test final non comparables ne mesurent pas un gain fiable. Lire les références correspondantes pour les critères et les vérifications.
+
+Si le but est une épreuve, partir du programme et des annales disponibles, apprendre à décoder les consignes et distinguer barème d’entraînement et critères officiels. Pour un corpus long ou évolutif, prévoir selon le besoin une recherche en mots courants et un suivi des changements de sources jusqu’aux leçons et corrigés concernés.
+
+Choisir séparément les fiches à emporter, le hors connexion et l’espace de préparation enseignant. Ces capacités demandent une réalisation et des vérifications adaptées ; le starter ne les fournit pas. Une petite notion peut se contenter d’une consigne expliquée et d’une fiche imprimable, sans comptes, moteur distant ni workflow éditorial.
 
 ### 4. Construire une interface qui laisse apprendre
 

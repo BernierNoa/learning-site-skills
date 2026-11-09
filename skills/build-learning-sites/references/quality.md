@@ -64,3 +64,17 @@ Vérifier qu’une erreur sur un objectif reste visible même si le total est bo
 ## Fonctions d’accompagnement choisies
 
 Si retenues, vérifier : sélection contextuelle encore valide et aide réellement disponible ; raccourci qui ne devient pas une compétence fictive ; séance sans prérequis oublié ni exercice tronqué ; première erreur unique dans un raisonnement ; notes conservées et supprimables ; comparaison avant/après sans mélange de conditions ou d’aides. Une fonction seulement décrite dans le skill ne doit pas être annoncée comme déjà implémentée dans le starter.
+
+## Épreuves, recherche et supports complémentaires
+
+Charger les contrôles détaillés seulement pour les capacités retenues :
+
+| Capacité | Résultat concret à vérifier |
+|---|---|
+| [Examen et consignes](exam-and-instructions.md) | attentes et barème identifiés, verbe compris, réponses et aides conservées, remise cohérente |
+| [Recherche](learner-search.md) | formulations du public menant au bon passage, absence de résultat utile, index et accès à jour |
+| [Sources modifiées](source-updates.md) | impact examiné jusqu’aux corrigés et supports, résultats historiques préservés, éléments indépendants conservés |
+| [Fiches et hors connexion](portable-learning.md) | export lisible, contenu et versions identifiables, fonctions annoncées testées sans réseau |
+| [Préparation enseignant](teacher-workspace.md) | aperçu isolé des vrais résultats, publication cohérente et droits vérifiés si un espace privé existe |
+
+Un guide de conception ou une validation JSON ne prouve pas que ces fonctions ont été développées. La livraison distingue les ressources du skill des capacités réellement réalisées dans le site.

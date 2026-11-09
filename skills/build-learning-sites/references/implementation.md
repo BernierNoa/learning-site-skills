@@ -61,3 +61,7 @@ Sur un hébergement différent, suivre son workflow réel. Ne pas inventer d’U
 - Large texte, petit écran, focus dans une zone qui change.
 
 Éviter les mécanismes complexes sans usage réel. Traiter correctement les cas qui existent vaut mieux qu’accumuler des options non testées.
+
+## Extensions selon le produit demandé
+
+Les guides de [recherche](learner-search.md), de [fiches et hors connexion](portable-learning.md) et d’[espace enseignant](teacher-workspace.md) précisent les contrats et les parcours à vérifier. Ces fonctionnalités ne sont pas implémentées par le starter. Son stockage local n’assure pas le chargement hors ligne ; ses onglets ne fournissent pas de rôles d’accès.
