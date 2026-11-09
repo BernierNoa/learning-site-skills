@@ -64,4 +64,4 @@ Sur un hébergement différent, suivre son workflow réel. Ne pas inventer d’U
 
 ## Extensions selon le produit demandé
 
-Les guides de [recherche](learner-search.md), de [fiches et hors connexion](portable-learning.md) et d’[espace enseignant](teacher-workspace.md) précisent les contrats et les parcours à vérifier. Ces fonctionnalités ne sont pas implémentées par le starter. Son stockage local n’assure pas le chargement hors ligne ; ses onglets ne fournissent pas de rôles d’accès.
+Le guide des [extensions](extensions.md) précise les contrats et les parcours à vérifier pour la [recherche](extensions.md#recherche-dans-le-parcours), les [fiches et le hors connexion](extensions.md#fiches-et-hors-connexion) et l’[espace enseignant](extensions.md#espace-enseignant). Ces fonctionnalités ne sont pas implémentées par le starter. Son stockage local n’assure pas le chargement hors ligne ; ses onglets ne fournissent pas de rôles d’accès.
