@@ -1,0 +1,58 @@
+# Vérifier le cours et l’application
+
+## 1. Contenu : contrôle humain raisonné
+
+Pour chaque objectif, trouver l’endroit où il est expliqué, pratiqué et évalué. Vérifier les calculs indépendamment de la formule utilisée par le code. Les nombres d’une correction doivent correspondre à ceux de l’énoncé.
+
+Tester les interprétations : un résultat peut être arithmétiquement correct et pédagogiquement trompeur. Exemples : moyenne positive présentée comme vélo garanti ; corrélation présentée comme cause ; score avec solution consultée annoncé comme autonomie.
+
+Vérifier chaque question : réponse unique si annoncée, alternatives crédibles, aucune ambiguïté d’unité, difficulté adaptée, indices réellement progressifs. Le dernier indice donne une solution expliquée. Pour un sujet à forts enjeux ou une information mouvante, utiliser les sources autorisées et les vérifications appropriées au domaine.
+
+## 2. Validateur fourni
+
+```bash
+python3 <skill>/scripts/validate_course.py <projet>/course.json
+```
+
+Le validateur vérifie format, nombres finis, identifiants/révisions, graphe de prérequis, références d’objectifs, réponses dans les bornes, niveaux et contenu requis. Il refuse les démonstrations marquées comme telles sans `--allow-sample`. Il échoue sur les erreurs et explique leur chemin dans le JSON.
+
+Il ne prouve pas : correction scientifique, clarté du français, qualité des distracteurs, accessibilité du rendu ou fonctionnement du JavaScript. Compléter ces contrôles.
+
+## 3. Parcours fonctionnels critiques
+
+| Parcours | Invariant à observer |
+|---|---|
+| Première visite | objectif clair, progression vide réelle, activité accessible |
+| Réponse correcte | correction cohérente et un seul enregistrement |
+| Réponse incorrecte | explication utile, possibilité de reprise, aucun blocage permanent |
+| Saisie invalide | message près du champ, aucune erreur de connaissance comptée |
+| Indices puis réussite | aide conservée ; pas de fausse autonomie |
+| Deux réussites autonomes | difficulté proposée plus élevée, dans les niveaux disponibles |
+| Erreur en niveau avancé | proposition plus simple, retour manuel possible |
+| Quiz interrompu puis rechargé | même question/révision, réponses et indices cohérents |
+| Nouvel essai | ancien résultat comparable conservé ; nouvel état séparé |
+| Mise à jour du cours | aucun ancien index interprété contre de nouvelles options |
+| Stockage bloqué | site utilisable, avertissement précis, pas de promesse de sauvegarde |
+| Lien direct/retour | module correct et navigation récupérable |
+
+Pour une banque générative, tester les bornes et plusieurs tirages. Pour les questions d’interprétation, vérifier le raisonnement et pas seulement les indices de réponse.
+
+## 4. Interface et accessibilité
+
+Tester les largeurs réellement utiles au projet. Pour un site grand public, 375, 768, 1024 et 1440 px sont des repères utiles ; ajouter plus petit ou paysage selon le public. Vérifier texte agrandi et zoom, touches Tab/Entrée/Espace, flèches pour les vrais onglets, et focus après changement de question.
+
+Contrôler dans les thèmes supportés : contraste réel, aide, erreur, bouton actif, champs et graphique. L’outil automatique doit tenir compte du fond effectif et des tailles. Une réussite automatique n’est pas une certification.
+
+Observer les commandes : pas de dépendance au survol, de zone cliquable trop petite, de contenu masqué par un bandeau fixe, ni de dialogue sans échappatoire. Les graphes ont aussi une lecture textuelle.
+
+Respecter le mouvement réduit. Ne pas annoncer une vérification en lecteur d’écran si aucun test de ce type n’a été réalisé.
+
+## 5. Déploiement
+
+Vérifier les fichiers réellement publiés et les liens depuis le hub. Si l’accès est privé, une redirection vers la connexion est attendue sans session ; cela ne prouve pas à elle seule le rendu après connexion. Distinguer test des fichiers locaux, test du chemin HTTP et test avec session authentifiée.
+
+Préserver les données et le fonctionnement des services hors périmètre. Ne pas relancer un collecteur de production pour tester une interface statique. Conserver un retour arrière adapté à la modification.
+
+## 6. Critère de fin
+
+Un parcours complet est fini lorsque tous les modules annoncés ont leur contenu réel, leurs activités prévues et leurs corrections ; que les parcours critiques fonctionnent ; et que le résultat est livré à l’endroit demandé. Si une limite subsiste, la nommer concrètement sans la masquer derrière une liste de tests réussis.

@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Behavioral regression tests for the bundled course tools; no third-party packages."""
+import copy
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from validate_course import unique_object, validate_course
+
+SKILL = Path(__file__).resolve().parents[1]
+SAMPLE = SKILL / "assets" / "starter" / "course.json"
+
+
+class CourseToolsTests(unittest.TestCase):
+    def setUp(self):
+        self.course = json.loads(SAMPLE.read_text(encoding="utf-8"))
+
+    def valid(self):
+        return validate_course(self.course, allow_sample=True)
+
+    def test_complete_sample_is_valid_when_explicit(self):
+        result = self.valid()
+        self.assertTrue(result["valid"], result["errors"])
+        self.assertEqual(result["questionCount"], 12)
+
+    def test_demo_is_not_silently_shipped_as_real_course(self):
+        self.assertFalse(validate_course(self.course)["valid"])
+        self.course["sampleCourse"] = False
+        self.assertTrue(validate_course(self.course)["valid"])
+
+    def test_prerequisite_cycles_and_missing_nodes_fail(self):
+        self.course["modules"][0]["prerequisites"] = ["proportion"]
+        self.assertTrue(any("cycle" in e for e in self.valid()["errors"]))
+        self.course["modules"][0]["prerequisites"] = ["absent"]
+        self.assertTrue(any("inconnu" in e for e in self.valid()["errors"]))
+
+    def test_unknown_objective_is_not_assessed(self):
+        self.course["modules"][0]["quiz"][0]["objectiveId"] = "inconnu"
+        self.assertFalse(self.valid()["valid"])
+
+    def test_unassessed_objective_is_detected(self):
+        self.course["modules"][0]["objectives"].append({"id": "transferer", "text": "Transférer au projet."})
+        self.assertTrue(any("non évalués" in e for e in self.valid()["errors"]))
+
+    def test_choice_answer_must_reference_an_option(self):
+        self.course["modules"][0]["quiz"][-1]["answer"] = 99
+        self.assertTrue(any("hors bornes" in e for e in self.valid()["errors"]))
+
+    def test_bool_and_non_finite_are_not_numeric_answers(self):
+        for value in [True, float("nan"), float("inf")]:
+            with self.subTest(value=value):
+                self.course["modules"][0]["quiz"][0]["answer"] = value
+                self.assertFalse(self.valid()["valid"])
+
+    def test_negative_tolerance_is_rejected(self):
+        self.course["modules"][0]["quiz"][0]["tolerance"] = -.1
+        self.assertFalse(self.valid()["valid"])
+
+    def test_duplicate_question_ids_across_banks_are_rejected(self):
+        self.course["modules"][0]["quiz"][0]["id"] = self.course["modules"][0]["practice"][0]["id"]
+        self.assertTrue(any("déjà utilisé" in e for e in self.valid()["errors"]))
+
+    def test_small_notion_can_use_a_single_level(self):
+        self.course["modules"][0]["practice"] = self.course["modules"][0]["practice"][:1]
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+
+    def test_malformed_collections_report_errors_not_crashes(self):
+        for field in ["practice", "quiz", "lessons", "objectives"]:
+            with self.subTest(field=field):
+                course = copy.deepcopy(self.course)
+                course["modules"][0][field] = [None, 42, {"id": []}]
+                self.assertFalse(validate_course(course, True)["valid"])
+
+    def test_duplicate_json_keys_are_not_silently_overwritten(self):
+        with self.assertRaises(ValueError):
+            json.loads('{"answer": 1, "answer": 2}', object_pairs_hook=unique_object)
+
+    def test_generic_scenarios_require_real_content(self):
+        activity = self.course["modules"][0]["activity"]
+        activity["type"] = "scenarios"
+        self.assertFalse(self.valid()["valid"])
+        activity["scenarios"] = [
+            {"label": "Sans filtre", "output": "Trois lignes.", "explanation": "Toutes les lignes sont conservées."},
+            {"label": "Avec filtre", "output": "Une ligne.", "explanation": "Une seule ligne satisfait la condition."},
+        ]
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+
+    def test_initializer_refuses_to_overwrite_and_preserves_sample_flag(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder) / "course"
+            command = [sys.executable, str(SKILL / "scripts/init_course.py"), "--destination", str(dest), "--title", "Un autre parcours"]
+            first = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            course = json.loads((dest / "course.json").read_text())
+            self.assertEqual(course["title"], "Un autre parcours")
+            self.assertTrue(course["sampleCourse"])
+            (dest / "sentinel.txt").write_text("keep", encoding="utf-8")
+            original = (dest / "course.json").read_bytes()
+            second = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(second.returncode, 0)
+            self.assertEqual((dest / "sentinel.txt").read_text(), "keep")
+            self.assertEqual((dest / "course.json").read_bytes(), original)
+
+
+class SourceAndScalingTests(unittest.TestCase):
+    def test_many_modules_do_not_need_a_fixed_count(self):
+        seed = json.loads(SAMPLE.read_text())["modules"][0]
+        course = json.loads(SAMPLE.read_text())
+        course["modules"] = []
+        for index in range(12):
+            m = copy.deepcopy(seed)
+            m["id"] = f"module-{index}"
+            m["prerequisites"] = [f"module-{index-1}"] if index else []
+            for bank in ["practice", "quiz"]:
+                for q in m[bank]:
+                    q["id"] = f"m{index}-" + q["id"]
+            course["modules"].append(m)
+        self.assertTrue(validate_course(course, True)["valid"])
+
+    def test_source_references_must_exist_and_fit_page_count(self):
+        course = json.loads(SAMPLE.read_text())
+        lesson = course["modules"][0]["lessons"][0]
+        course["sources"] = [{"id": "pdf-one", "title": "Cours fourni", "pageCount": 20}]
+        lesson["sourceRefs"] = [{"sourceId": "pdf-one", "fromPage": 10, "toPage": 12}]
+        self.assertTrue(validate_course(course, True)["valid"])
+        lesson["sourceRefs"][0]["toPage"] = 99
+        self.assertFalse(validate_course(course, True)["valid"])
+        lesson["sourceRefs"][0] = {"sourceId": "absent", "section": "Introduction"}
+        self.assertFalse(validate_course(course, True)["valid"])
+
+    def test_text_inventory_does_not_claim_reading_or_fabricate_pages(self):
+        from inventory_sources import inspect_source
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "note.md"
+            path.write_text("Une explication à examiner.", encoding="utf-8")
+            texts = Path(folder) / "texts"
+            texts.mkdir()
+            item = inspect_source(path, texts)
+            self.assertEqual(item["reviewStatus"], "not-reviewed")
+            self.assertIsNone(item["pageCount"])
+            self.assertEqual(item["extractionStatus"], "extracted-not-reviewed")
+            self.assertEqual(item["reviewedRanges"], [])
+
+    def test_batch_inventory_deduplicates_content_and_refuses_overwrite(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "inputs"
+            source.mkdir()
+            for i in range(10):
+                (source / f"source-{i}.md").write_text("Texte " + str(i if i < 9 else 0), encoding="utf-8")
+            out = Path(folder) / "manifest.json"
+            command = [sys.executable, str(SKILL / "scripts/inventory_sources.py"), "--output", str(out), str(source)]
+            first = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            manifest = json.loads(out.read_text())
+            self.assertEqual(manifest["sourceCount"], 10)
+            self.assertEqual(manifest["uniqueContentCount"], 9)
+            original = out.read_bytes()
+            second = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(second.returncode, 0)
+            self.assertEqual(out.read_bytes(), original)
+
+    def test_missing_pdf_tools_is_explicit(self):
+        from inventory_sources import inspect_source
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder:
+            pdf = Path(folder) / "source.pdf"
+            pdf.write_bytes(b"%PDF-1.4 test fixture")
+            texts = Path(folder) / "texts"
+            texts.mkdir()
+            with patch("inventory_sources.shutil.which", return_value=None):
+                item = inspect_source(pdf, texts)
+            self.assertEqual(item["extractionStatus"], "tool-unavailable")
+            self.assertEqual(item["reviewStatus"], "not-reviewed")
+
+
+if __name__ == "__main__":
+    unittest.main()
