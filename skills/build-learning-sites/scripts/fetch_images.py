@@ -78,11 +78,30 @@ def check_url(url):
     return url
 
 
+class SafeRedirect(urllib.request.HTTPRedirectHandler):
+    """Valide chaque redirection AVANT d'envoyer la requête suivante (pas de GET vers un hôte interne)."""
+    max_redirections = 4
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        try:
+            check_url(urllib.parse.urljoin(req.full_url, newurl))
+        except ImageError as exc:
+            raise urllib.error.URLError(f"redirection refusée : {exc}") from exc
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def clean(value, limit=200):
+    """Texte externe non fiable : retire caractères de contrôle et retours à la ligne, borne la longueur."""
+    text = re.sub(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2066-\u2069]+", " ", str(value or ""))
+    return re.sub(r"\s+", " ", text).strip()[:limit]
+
+
 def get(url, accept="application/json", limit=None):
     check_url(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
+    opener = urllib.request.build_opener(SafeRedirect)
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        with opener.open(req, timeout=TIMEOUT) as r:
             check_url(r.geturl())
             ctype = r.headers.get_content_type()
             data = r.read((limit or MAX_BYTES) + 1)
@@ -97,7 +116,7 @@ def parse_openverse(payload):
     out = []
     for r in payload.get("results", []):
         code = normalize_license(r.get("license"))
-        out.append({"provider": "openverse", "id": r.get("id"), "title": r.get("title") or "", "creator": r.get("creator") or "",
+        out.append({"provider": "openverse", "id": r.get("id"), "title": clean(r.get("title")), "creator": clean(r.get("creator")),
                     "license": code, "licenseUrl": r.get("license_url") or "", "landingUrl": r.get("foreign_landing_url") or "",
                     "url": r.get("url") or "", "width": r.get("width"), "height": r.get("height")})
     return out
@@ -112,8 +131,8 @@ def parse_commons(payload):
         if mime not in EXT:
             continue
         lic = (meta.get("LicenseShortName") or {}).get("value", "")
-        out.append({"provider": "commons", "id": str(page.get("pageid")), "title": strip_html((meta.get("ObjectName") or {}).get("value") or page.get("title", "")),
-                    "creator": strip_html((meta.get("Artist") or {}).get("value", "")), "license": normalize_license(lic),
+        out.append({"provider": "commons", "id": str(page.get("pageid")), "title": clean(strip_html((meta.get("ObjectName") or {}).get("value") or page.get("title", ""))),
+                    "creator": clean(strip_html((meta.get("Artist") or {}).get("value", ""))), "license": normalize_license(lic),
                     "licenseUrl": (meta.get("LicenseUrl") or {}).get("value", ""), "landingUrl": info.get("descriptionurl", ""),
                     "url": info.get("thumburl") or info.get("url", ""), "width": info.get("thumbwidth") or info.get("width"),
                     "height": info.get("thumbheight") or info.get("height")})

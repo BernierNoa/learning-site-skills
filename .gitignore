@@ -1,5 +1,45 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+*.crt
+credentials*
+secrets*
+
+# Python
 __pycache__/
 *.py[cod]
 .venv/
-.DS_Store
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Sorties générées et travail local (documents de cours, textes extraits, sites produits)
 work/
+travail/
+documents/
+textes/
+mon-parcours/
+dist/
+build/
+res.json
+sources.json
+
+# Logs, caches, système, éditeurs
+*.log
+.cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
