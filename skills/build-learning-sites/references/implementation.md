@@ -65,3 +65,7 @@ Sur un hébergement différent, suivre son workflow réel. Ne pas inventer d’U
 ## Extensions selon le produit demandé
 
 Les guides de [recherche](learner-search.md), de [fiches et hors connexion](portable-learning.md) et d’[espace enseignant](teacher-workspace.md) précisent les contrats et les parcours à vérifier. Ces fonctionnalités ne sont pas implémentées par le starter. Son stockage local n’assure pas le chargement hors ligne ; ses onglets ne fournissent pas de rôles d’accès.
+
+## Reprise et serveur facultatif
+
+Le starter inclut memory.js, export/import et le choix persistence.mode. Pour le backend SQLite, l’identité authentifiée, les conflits de révision et les validations restaurées, lire [Mémoire persistante](persistent-memory.md). Ne pas remplacer une progression existante lors d’une intégration ni installer un backend si le mode navigateur suffit.

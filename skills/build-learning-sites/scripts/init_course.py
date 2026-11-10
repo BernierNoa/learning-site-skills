@@ -11,7 +11,11 @@ def main():
     parser.add_argument("--destination", required=True, type=Path)
     parser.add_argument("--title", help="titre initial ; le cours reste marqué comme démonstration")
     parser.add_argument("--course-id", help="identifiant initial en minuscules et tirets")
+    parser.add_argument("--storage", choices=("browser", "server"), default="browser")
+    parser.add_argument("--endpoint", default="/api/learning/progress", help="same-origin protected server endpoint")
     args = parser.parse_args()
+    if not re.fullmatch(r"/(?!/)[a-zA-Z0-9/_-]+", args.endpoint):
+        parser.error("--endpoint doit être un chemin local à la même origine")
     destination = args.destination.expanduser().resolve()
     source = Path(__file__).resolve().parents[1] / "assets" / "starter"
     if args.course_id and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.course_id):
@@ -30,6 +34,9 @@ def main():
                 data = entry.read_bytes()
                 if entry.name == "course.json":
                     course = json.loads(data)
+                    course["persistence"] = {"mode": args.storage}
+                    if args.storage == "server":
+                        course["persistence"]["endpoint"] = args.endpoint
                     if args.title:
                         course["title"] = args.title
                     if args.course_id:
@@ -42,6 +49,8 @@ def main():
     print(f"Starter créé : {destination}")
     print("Deux modules de démonstration fonctionnels ; remplacer leur contenu avant livraison.")
     print("Valider course.json avec validate_course.py --allow-sample pour cet exemple.")
+    if args.storage == "server":
+        print("Mode serveur : configurer progress_server.py et un proxy authentifié avant utilisation ; lire references/persistent-memory.md.")
     print("Prévisualiser avec un serveur HTTP statique ; aucun déploiement n’a été effectué.")
     return 0
 

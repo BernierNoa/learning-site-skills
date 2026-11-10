@@ -51,6 +51,7 @@ Lire seulement ce qui s’applique ; ne pas charger tout le dossier d’un coup.
 | Prévisualiser, relire et préparer les contenus côté enseignant | [Espace de préparation](references/teacher-workspace.md) |
 | Choisir la direction visuelle, les composants et l’accessibilité | [Interface](references/interface.md) |
 | Définir le format du contenu et les évolutions de progression | [Contrat de données](references/content-contract.md) |
+| Choisir une mémoire navigateur ou serveur, exporter et restaurer | [Mémoire persistante](references/persistent-memory.md) |
 | Créer les interactions, le stockage et l’intégration technique | [Implémentation](references/implementation.md) |
 | Vérifier les contenus et le site, puis publier si demandé | [Qualité et livraison](references/quality.md) |
 | Travailler sur les mathématiques ou les prédictions | [Maths et données](references/math-and-data.md) |
@@ -123,7 +124,7 @@ python3 <skill>/scripts/validate_course.py <nouveau-dossier>/course.json --allow
 
 Remplacer les exemples par le vrai parcours et vérifier ensuite sans `--allow-sample`. Les deux scripts utilisent uniquement la bibliothèque standard Python. `init_course.py` refuse d’écraser un dossier non vide et ne publie rien.
 
-Respecter les identifiants et révisions : ne jamais interpréter un ancien index de réponse contre une nouvelle question. Distinguer visité, essayé, terminé, réussi avec aide et réussi sans aide. Le stockage local n’est pas une synchronisation multi-appareils.
+Respecter les identifiants et révisions : ne jamais interpréter un ancien index de réponse contre une nouvelle question. Distinguer visité, essayé, terminé, réussi avec aide et réussi sans aide. Le stockage local n’est pas une synchronisation multi-appareils. Le starter propose une mémoire navigateur ou un adaptateur serveur avec révisions, export/import et backend SQLite facultatif : lire [Mémoire persistante](references/persistent-memory.md) si la reprise ou plusieurs appareils comptent. Distinguer validation restaurée et score mesuré ; une restauration ne fabrique ni réponses ni points.
 
 ### 6. Vérifier les deux produits : cours et logiciel
 
