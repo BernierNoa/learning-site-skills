@@ -58,7 +58,7 @@ def validate_course(course, allow_sample=False):
             fail(f"{path}.{key}", "champ non pris en charge par le starter")
 
     c = obj(course, "course")
-    fields(c, {"schemaVersion", "id", "revision", "title", "description", "language", "sampleCourse", "passRatio", "modules", "sources", "advanceAfter", "moduleGate", "assessments"}, "course")
+    fields(c, {"schemaVersion", "id", "revision", "title", "description", "language", "sampleCourse", "passRatio", "modules", "sources", "advanceAfter", "moduleGate", "assessments", "persistence"}, "course")
     if type(c.get("schemaVersion")) is not int or c["schemaVersion"] != 1:
         fail("course.schemaVersion", "version 1 requise")
     ident(c.get("id"), "course.id")
@@ -87,6 +87,17 @@ def validate_course(course, allow_sample=False):
             gate_mode = "none"
         if gate_mode != "none" and assessments != "each-module":
             fail("course.moduleGate", "une vérification de passage exige assessments = each-module")
+    if "persistence" in c:
+        persistence = obj(c["persistence"], "course.persistence")
+        fields(persistence, {"mode", "endpoint"}, "course.persistence")
+        if persistence.get("mode") not in ("browser", "server"):
+            fail("course.persistence.mode", "browser ou server requis")
+        if persistence.get("mode") == "server":
+            endpoint = persistence.get("endpoint")
+            if (not isinstance(endpoint, str) or not re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+/?", endpoint)):
+                fail("course.persistence.endpoint", "chemin absolu de même origine, sans paramètres ni segments ambigus requis")
+        elif "endpoint" in persistence:
+            fail("course.persistence.endpoint", "réservé au mode server")
     sources = {}
     for si, raw_s in enumerate(array(c.get("sources", []), "course.sources")):
         sp = f"course.sources[{si}]"
@@ -103,12 +114,20 @@ def validate_course(course, allow_sample=False):
         if "pageCount" in source and (type(source["pageCount"]) is not int or source["pageCount"] < 1):
             fail(f"{sp}.pageCount", "nombre de pages positif requis, ou omettre si inconnu")
     module_list = array(c.get("modules"), "course.modules", 1)
+    objective_refs = {(m.get("id"), o.get("id")) for m in module_list if isinstance(m, dict)
+                      for o in (m.get("objectives") if isinstance(m.get("objectives"), list) else [])
+                      if isinstance(o, dict) and isinstance(m.get("id"), str) and isinstance(o.get("id"), str)}
+    final_coverage = set()
     module_ids = set()
     graph = {}
     for mi, raw in enumerate(module_list):
         path = f"course.modules[{mi}]"
         m = obj(raw, path)
-        fields(m, {"id", "revision", "title", "objective", "prerequisites", "objectives", "lessons", "vocabulary", "activity", "practice", "quiz", "transferTask"}, path)
+        fields(m, {"id", "revision", "title", "objective", "prerequisites", "objectives", "lessons", "vocabulary", "activity", "practice", "quiz", "transferTask", "passCount"}, path)
+        if "passCount" in m:
+            quiz_size = len(m["quiz"]) if isinstance(m.get("quiz"), list) else 0
+            if type(m["passCount"]) is not int or not 1 <= m["passCount"] <= quiz_size:
+                fail(f"{path}.passCount", "entier de bonnes réponses entre 1 et la taille du quiz requis")
         mid = ident(m.get("id"), f"{path}.id")
         if mid in module_ids:
             fail(f"{path}.id", "module dupliqué")
@@ -225,7 +244,25 @@ def validate_course(course, allow_sample=False):
             for qi, raw_q in enumerate(array(m.get(bank), f"{path}.{bank}", 0 if bank == "quiz" and assessments != "each-module" else 1)):
                 qp = f"{path}.{bank}[{qi}]"
                 q = obj(raw_q, qp)
-                fields(q, {"id", "revision", "objectiveId", "difficulty", "kind", "prompt", "answer", "tolerance", "unit", "options", "hints", "explanation", "reviewLessonId"}, qp)
+                fields(q, {"id", "revision", "objectiveId", "difficulty", "kind", "prompt", "answer", "tolerance", "unit", "options", "hints", "explanation", "reviewLessonId", "assesses"}, qp)
+                if "assesses" in q:
+                    if assessments != "end" or bank != "quiz" or mi != len(module_list) - 1:
+                        fail(f"{qp}.assesses", "réservé aux questions du bilan final en mode end")
+                    seen_refs = set()
+                    for ri, raw_ref in enumerate(array(q["assesses"], f"{qp}.assesses", 1)):
+                        rp = f"{qp}.assesses[{ri}]"
+                        ref = obj(raw_ref, rp)
+                        fields(ref, {"moduleId", "objectiveId"}, rp)
+                        target_mid = ident(ref.get("moduleId"), f"{rp}.moduleId")
+                        target_oid = ident(ref.get("objectiveId"), f"{rp}.objectiveId")
+                        pair = (target_mid, target_oid)
+                        if pair in seen_refs:
+                            fail(rp, "objectif évalué dupliqué dans cette question")
+                        seen_refs.add(pair)
+                        if pair not in objective_refs:
+                            fail(rp, "module ou objectif évalué inconnu")
+                        else:
+                            final_coverage.add(pair)
                 if "reviewLessonId" in q and (not isinstance(q["reviewLessonId"], str) or q["reviewLessonId"] not in lessons):
                     fail(f"{qp}.reviewLessonId", "leçon de remédiation inconnue dans ce module")
                 qid = ident(q.get("id"), f"{qp}.id")
@@ -295,8 +332,18 @@ def validate_course(course, allow_sample=False):
         elif objectives - practiced:
             fail(f"{path}.practice", "objectifs sans exercice : " + ", ".join(sorted(objectives - practiced)))
 
-    if assessments == "end" and not any(isinstance(m, dict) and m.get("quiz") for m in module_list):
-        fail("course.assessments", "end : prévoir au moins un module avec une évaluation (par exemple un bilan final)")
+    if assessments == "end":
+        final = module_list[-1] if module_list and isinstance(module_list[-1], dict) else {}
+        if not final.get("quiz"):
+            fail("course.assessments", "end : le dernier module doit porter le bilan final avec quiz")
+        if any(isinstance(m, dict) and m.get("quiz") for m in module_list[:-1]):
+            fail("course.assessments", "end : seul le dernier module porte un quiz")
+        previous_ids = {m["id"] for m in module_list[:-1] if isinstance(m, dict) and isinstance(m.get("id"), str)}
+        if not previous_ids.issubset(set(graph.get(final.get("id") if isinstance(final.get("id"), str) else None, []))):
+            fail("course.assessments", "le bilan final doit déclarer tous les modules précédents comme prérequis")
+        required = {(mid, oid) for mid, oid in objective_refs if mid in previous_ids}
+        if required - final_coverage:
+            fail("course.assessments", "objectifs absents du bilan final : " + ", ".join(f"{mid}/{oid}" for mid, oid in sorted(required - final_coverage)))
     for mid, prereqs in graph.items():
         for parent in prereqs:
             if parent not in module_ids:
