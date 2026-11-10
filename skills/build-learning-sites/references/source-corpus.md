@@ -77,4 +77,4 @@ Le contrat du starter permet des références de source sur les leçons. Affiche
 
 ## Quand les documents changent
 
-Lire [l’évolution des sources](source-updates.md) pour comparer les versions, conserver une identité documentaire stable et retrouver les leçons, exercices et supports concernés. Un nouvel inventaire ne migre ni les références ni les résultats des apprenants ; les nouvelles zones doivent être examinées.
+Lire [le suivi des changements de sources](extensions.md#suivi-des-changements-de-sources) pour comparer les versions, conserver une identité documentaire stable et retrouver les leçons, exercices et supports concernés. Un nouvel inventaire ne migre ni les références ni les résultats des apprenants ; les nouvelles zones doivent être examinées.

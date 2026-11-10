@@ -39,9 +39,9 @@ Le nombre de documents ne fixe pas le nombre de modules. Les questions sur le bu
 
 Les documents d’un utilisateur ne sont pas automatiquement publiés : l’inventaire et les textes extraits restent des fichiers de travail. La mise en ligne dépend de la demande et des accès réellement disponibles.
 
-Ces ressources guident la conception, selon l’utilité et la taille du parcours. Le starter fournit un exercice « trouve l’erreur » et le dépôt fournit un planificateur de séances utilisable. Le tuteur contextuel, les raccourcis de parcours, le carnet transversal et le bilan avant/après sont des fonctions à développer dans le site demandé ; ils ne sont pas annoncés comme déjà présents dans la démonstration.
+Ces ressources guident la conception selon la taille du parcours. Le starter fournit un exercice « trouve l’erreur » et le dépôt un planificateur de séances utilisable. Le tuteur contextuel, les raccourcis de parcours, le carnet transversal et le bilan avant/après sont à développer dans le site demandé.
 
-Les guides [examens et consignes](skills/build-learning-sites/references/exam-and-instructions.md), [recherche](skills/build-learning-sites/references/learner-search.md), [évolution des PDF](skills/build-learning-sites/references/source-updates.md), [fiches et hors connexion](skills/build-learning-sites/references/portable-learning.md) et [préparation enseignant](skills/build-learning-sites/references/teacher-workspace.md) détaillent les six extensions complémentaires, avec exemples, choix d’implémentation et critères de vérification. Le starter ne fournit pas ces nouvelles fonctions : elles sont à réaliser si le projet les retient. Une préparation d’examen n’est pas annoncée comme officielle sans critères fournis, et l’inventaire des sources ne prétend pas effectuer une analyse automatique des changements.
+Le guide des [extensions facultatives](skills/build-learning-sites/references/extensions.md) regroupe les cinq compléments (examens et consignes, recherche, suivi des sources, fiches et hors connexion, espace enseignant), avec exemples, choix d’implémentation et critères de vérification. Le starter ne les fournit pas. Une préparation d’examen n’est présentée comme officielle qu’avec des critères fournis, et l’inventaire des sources ne compare pas le contenu des versions.
 
 ## Installer dans Codex
 
@@ -76,7 +76,7 @@ Le skill ne fixe ni huit modules, ni cinq questions, ni le football comme analog
 
 ## Ressources
 
-Le guide principal renvoie à vingt et une références ciblées, à lire seulement selon le besoin. Sa table de ressources oriente vers le parcours, la pédagogie, le corpus, le suivi, l’interface et les fonctions complémentaires choisies.
+Le guide principal renvoie à dix-sept références ciblées, à lire seulement selon le besoin. Sa table de ressources oriente vers le parcours, la pédagogie, le corpus, le suivi, l’interface et les fonctions complémentaires choisies.
 
 Le starter contient deux modules de démonstration complets. Il propose des leçons, des expériences, une banque d’exercices, des quiz et un stockage versionné. Son contenu est explicitement marqué comme exemple. Pour un projet réel, l’adapter plutôt que publier la démonstration comme le cours demandé.
 

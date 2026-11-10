@@ -67,15 +67,15 @@ Si retenues, vérifier : sélection contextuelle encore valide et aide réelleme
 
 ## Épreuves, recherche et supports complémentaires
 
-Charger les contrôles détaillés seulement pour les capacités retenues :
+Charger les contrôles détaillés de [extensions.md](extensions.md) seulement pour les capacités retenues :
 
 | Capacité | Résultat concret à vérifier |
 |---|---|
-| [Examen et consignes](exam-and-instructions.md) | attentes et barème identifiés, verbe compris, réponses et aides conservées, remise cohérente |
-| [Recherche](learner-search.md) | formulations du public menant au bon passage, absence de résultat utile, index et accès à jour |
-| [Sources modifiées](source-updates.md) | impact examiné jusqu’aux corrigés et supports, résultats historiques préservés, éléments indépendants conservés |
-| [Fiches et hors connexion](portable-learning.md) | export lisible, contenu et versions identifiables, fonctions annoncées testées sans réseau |
-| [Préparation enseignant](teacher-workspace.md) | aperçu isolé des vrais résultats, publication cohérente et droits vérifiés si un espace privé existe |
+| [Examen et consignes](extensions.md#examens-et-consignes) | attentes et barème identifiés, verbe compris, réponses et aides conservées, remise cohérente |
+| [Recherche](extensions.md#recherche-dans-le-parcours) | formulations du public menant au bon passage, absence de résultat utile, index et accès à jour |
+| [Sources modifiées](extensions.md#suivi-des-changements-de-sources) | impact examiné jusqu’aux corrigés et supports, résultats historiques préservés, éléments indépendants conservés |
+| [Fiches et hors connexion](extensions.md#fiches-et-hors-connexion) | export lisible, contenu et versions identifiables, fonctions annoncées testées sans réseau |
+| [Préparation enseignant](extensions.md#espace-enseignant) | aperçu isolé des vrais résultats, publication cohérente et droits vérifiés si un espace privé existe |
 
 Un guide de conception ou une validation JSON ne prouve pas que ces fonctions ont été développées. La livraison distingue les ressources du skill des capacités réellement réalisées dans le site.
 

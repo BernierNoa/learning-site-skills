@@ -73,4 +73,4 @@ Utiliser le [bilan par objectif et la remédiation](evidence-and-remediation.md)
 
 Pour les compétences de raisonnement, prévoir si utile un exercice de [recherche d’erreur](notebook-error-hunting-and-progress.md). Une comparaison de départ et de fin doit porter sur des objectifs et conditions comparables, avec des cas nouveaux et les aides visibles ; ne pas confondre progression d’un score et évolution générale du niveau.
 
-Pour un objectif d’examen, lire [examens et consignes](exam-and-instructions.md) : partir des attentes disponibles, définir les critères et distinguer difficulté de la notion, compréhension du verbe de consigne et erreur de calcul. Le quiz du starter ne constitue pas à lui seul un simulateur d’épreuve.
+Pour un objectif d’examen, lire [examens et consignes](extensions.md#examens-et-consignes) : partir des attentes disponibles, définir les critères et distinguer difficulté de la notion, compréhension du verbe de consigne et erreur de calcul. Le quiz du starter ne constitue pas à lui seul un simulateur d’épreuve.
