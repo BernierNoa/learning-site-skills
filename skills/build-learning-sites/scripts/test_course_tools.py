@@ -261,14 +261,68 @@ class RemediationAndTransferTests(unittest.TestCase):
         first["practice"] = [q for q in first["practice"] if q["objectiveId"] != dropped]
         self.assertFalse(self.valid()["valid"])
 
-    def test_end_assessment_needs_one_evaluated_module(self):
-        original = json.loads(SAMPLE.read_text(encoding="utf-8"))["modules"][-1]["quiz"]
+    def end_course(self):
         self.course["assessments"] = "end"
-        for m in self.course["modules"]:
-            m["quiz"] = []
-        self.assertFalse(self.valid()["valid"])
-        self.course["modules"][-1]["quiz"] = original
+        first, final = self.course["modules"]
+        first["quiz"] = []
+        final["quiz"][0]["assesses"] = [
+            {"moduleId": first["id"], "objectiveId": o["id"]} for o in first["objectives"]]
+        return first, final
+
+    def test_end_assessment_covers_previous_objectives(self):
+        first, final = self.end_course()
         self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+        del final["quiz"][0]["assesses"]
+        self.assertTrue(any("absents du bilan" in e for e in self.valid()["errors"]))
+
+    def test_end_assessment_requires_last_quiz_and_all_prerequisites(self):
+        first, final = self.end_course()
+        final["prerequisites"] = []
+        self.assertTrue(any("tous les modules" in e for e in self.valid()["errors"]))
+        final["prerequisites"] = [first["id"]]
+        final["quiz"] = []
+        self.assertFalse(self.valid()["valid"])
+
+    def test_end_assessment_rejects_earlier_quiz(self):
+        self.end_course()
+        self.course["modules"][0]["quiz"] = json.loads(SAMPLE.read_text())["modules"][0]["quiz"]
+        self.assertTrue(any("seul le dernier" in e for e in self.valid()["errors"]))
+
+    def test_assessed_objectives_must_exist_and_not_repeat(self):
+        _, final = self.end_course()
+        refs = final["quiz"][0]["assesses"]
+        refs.append(copy.deepcopy(refs[0]))
+        self.assertTrue(any("dupliqué" in e for e in self.valid()["errors"]))
+        refs[-1]["objectiveId"] = "inconnu"
+        self.assertTrue(any("évalué inconnu" in e for e in self.valid()["errors"]))
+
+    def test_assesses_is_only_for_final_quiz(self):
+        first, final = self.end_course()
+        first["practice"][0]["assesses"] = copy.deepcopy(final["quiz"][0]["assesses"])
+        self.assertTrue(any("réservé aux questions" in e for e in self.valid()["errors"]))
+
+    def test_pass_count_is_an_explicit_valid_answer_count(self):
+        first = self.course["modules"][0]
+        first["passCount"] = 2
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+        for invalid in (True, 0, 1.5, len(first["quiz"])+1):
+            first["passCount"] = invalid
+            self.assertFalse(self.valid()["valid"], invalid)
+        first["passCount"] = 1
+        first["quiz"] = []
+        self.course["assessments"] = "never"
+        self.assertFalse(self.valid()["valid"])
+
+    def test_persistence_modes_and_endpoint(self):
+        self.course["persistence"] = {"mode": "browser"}
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+        self.course["persistence"] = {"mode": "server", "endpoint": "/academy/api/progress"}
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+        for endpoint in ("https://example.org/api", "//example.org/api", "/../api", "/api/./progress", "/api/%2e/progress", "/api?x=1", "/api#x", "/api\\progress", None):
+            self.course["persistence"]["endpoint"] = endpoint
+            self.assertFalse(self.valid()["valid"], endpoint)
+        self.course["persistence"] = {"mode": "browser", "endpoint": "/api"}
+        self.assertFalse(self.valid()["valid"])
 
 
 if __name__ == "__main__":
