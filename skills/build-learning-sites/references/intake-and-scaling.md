@@ -17,7 +17,7 @@ Pour un petit besoin, éviter un écran d’inscription, une longue enquête, un
 
 ## Questions utiles, courtes et facultatives quand possible
 
-Réutiliser les réponses déjà connues. S’il manque des informations importantes, demander un petit groupe de questions faciles, puis continuer l’inventaire ou le travail indépendant. Proposer un défaut explicite si l’utilisateur préfère commencer immédiatement.
+Réutiliser les réponses déjà connues. Poser volontiers des questions pour personnaliser : voir [Questions et personnalisation](personalization-and-questions.md) pour la posture, les domaines utiles et les boucles de retour. Les regrouper, continuer l’inventaire ou le travail indépendant pendant l’attente, et proposer un défaut explicite si l’utilisateur préfère commencer immédiatement.
 
 ### Premier échange, à adapter
 

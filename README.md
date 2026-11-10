@@ -97,6 +97,15 @@ python3 skills/build-learning-sites/scripts/inventory_sources.py \
 
 Pour les PDF, l’extraction utilise `pdfinfo` et `pdftotext` uniquement s’ils sont déjà disponibles. Aucun outil n’est installé automatiquement, aucun OCR n’est prétendu réalisé et aucun document n’est envoyé en ligne par ce script. L’extraction n’est pas comptée comme lecture.
 
+### Récupérer des images d’illustration
+
+```bash
+python3 skills/build-learning-sites/scripts/fetch_images.py search "tir au but" --limit 6 --output res.json
+python3 skills/build-learning-sites/scripts/fetch_images.py download --results res.json --index 1 --dest ./mon-parcours/images --name penalty --alt "Description utile"
+```
+
+`fetch_images.py` cherche des images sous licence ouverte (Wikimedia Commons, Openverse), les copie en local avec crédits (`credits.json`) et renvoie l'objet `figure` à placer dans une leçon. Voir `references/illustrations.md` et `references/personalization-and-questions.md`.
+
 ### Préparer une séance courte
 
 ```bash

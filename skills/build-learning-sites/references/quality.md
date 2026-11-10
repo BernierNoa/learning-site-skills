@@ -78,3 +78,8 @@ Charger les contrôles détaillés seulement pour les capacités retenues :
 | [Préparation enseignant](teacher-workspace.md) | aperçu isolé des vrais résultats, publication cohérente et droits vérifiés si un espace privé existe |
 
 Un guide de conception ou une validation JSON ne prouve pas que ces fonctions ont été développées. La livraison distingue les ressources du skill des capacités réellement réalisées dans le site.
+
+## Images et personnalisation
+
+- Chaque image a un alt utile, un crédit visible, une licence compatible et un fichier local déployé ; le texte suffit sans elle.
+- Les préférences recueillies (ton, intérêts, couleurs, format) sont visibles dans le contenu livré, et les hypothèses non confirmées sont listées.

@@ -221,6 +221,55 @@ class RemediationAndTransferTests(unittest.TestCase):
                     q.pop("reviewLessonId", None)
         self.assertTrue(self.valid()["valid"], self.valid()["errors"])
 
+    def figure(self, **over):
+        fig = {"src": "images/ballon.jpg", "alt": "Un ballon sur une pelouse", "origin": "external", "credit": "Auteur", "license": "CC BY-SA"}
+        fig.update(over)
+        self.course["modules"][0]["lessons"][0]["figure"] = fig
+        return self.valid()
+
+    def test_local_figure_with_credit_is_valid(self):
+        self.assertTrue(self.figure()["valid"])
+
+    def test_remote_or_escaping_figure_paths_are_rejected(self):
+        for src in ("https://example.org/a.jpg", "/etc/a.png", "../a.png", "images/a.exe"):
+            self.assertFalse(self.figure(src=src)["valid"], src)
+
+    def test_figure_needs_alt_and_external_needs_credit(self):
+        self.assertFalse(self.figure(alt="")["valid"])
+        self.assertFalse(self.figure(credit="")["valid"])
+
+    def test_figure_links_must_be_https(self):
+        self.assertFalse(self.figure(creditUrl="http://example.org")["valid"])
+        self.assertFalse(self.figure(creditUrl="javascript:alert(1)")["valid"])
+
+    def test_gate_and_assessment_timing_options(self):
+        self.course["moduleGate"] = {"mode": "required"}
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+        self.course["moduleGate"] = {"mode": "bloque"}
+        self.assertFalse(self.valid()["valid"])
+        self.course["moduleGate"] = {"mode": "required"}
+        self.course["assessments"] = "never"
+        self.assertFalse(self.valid()["valid"])
+
+    def test_never_allows_empty_quiz_but_requires_practice_coverage(self):
+        self.course["assessments"] = "never"
+        for m in self.course["modules"]:
+            m["quiz"] = []
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+        first = self.course["modules"][0]
+        dropped = first["practice"][0]["objectiveId"]
+        first["practice"] = [q for q in first["practice"] if q["objectiveId"] != dropped]
+        self.assertFalse(self.valid()["valid"])
+
+    def test_end_assessment_needs_one_evaluated_module(self):
+        original = json.loads(SAMPLE.read_text(encoding="utf-8"))["modules"][-1]["quiz"]
+        self.course["assessments"] = "end"
+        for m in self.course["modules"]:
+            m["quiz"] = []
+        self.assertFalse(self.valid()["valid"])
+        self.course["modules"][-1]["quiz"] = original
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()
