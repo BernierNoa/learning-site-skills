@@ -9,7 +9,7 @@ Construire un site qui aide réellement une personne à comprendre, essayer et r
 
 ## Commencer par le résultat attendu
 
-Déterminer à partir de la demande et du contexte : sujet, public, connaissances de départ, objectif concret, langue, temps disponible, centre d’intérêt utilisable en analogie, supports fournis, destination du site. Réutiliser ce qui est connu et demander seulement ce qui changerait nettement le résultat. Si le niveau est inconnu, démarrer avec un accompagnement simple et ajustable ; un débutant n’est pas forcément un enfant.
+Déterminer à partir de la demande et du contexte : sujet, public, connaissances de départ, objectif concret, langue, temps disponible, intérêt personnel utilisable en analogie, supports fournis et destination du site. Réutiliser ces informations. **Ne pas hésiter à poser des questions** pour personnaliser au maximum (blocages précis, centres d'intérêt, ton, rythme, identité visuelle, images souhaitées) : c'est ce qui distingue un site sur mesure d'un site générique. Les regrouper en un tour concret, avec des défauts explicites si la personne préfère avancer. Voir [Questions et personnalisation](references/personalization-and-questions.md). Si le niveau est inconnu, commencer avec un accompagnement simple et ajustable. Ne pas supposer un enfant parce que le public est débutant.
 
 Identifier la commande :
 
@@ -23,7 +23,7 @@ Identifier la commande :
 
 Le but et les prérequis décident du format : micro-notion, module ciblé, parcours ou académie. Le nombre de fichiers ou de pages ne fixe ni le nombre de modules ni la difficulté. Une petite notion tient dans une fiche interactive ; un corpus de PDF demande un inventaire, une lecture traçable, une carte des concepts et une couverture vérifiée. Le starter complet reste une option.
 
-Quand des informations manquent, poser quelques questions courtes sur le but, le niveau déclaré, le temps disponible et la façon d’apprendre. Elles restent facultatives et modifiables, et ne remplacent pas une vérification de compréhension.
+Si des informations manquent, poser un premier tour de questions (but, point de départ réel, ce qui paraît incompréhensible, intérêts pour les analogies, format, temps disponible, ton, couleurs, illustrations). Utiliser un outil de question interactive quand il existe. Réutiliser les réponses déjà connues ; le questionnaire reste proportionné et n'est jamais un péage : sans réponse, avancer avec des hypothèses annoncées. Ne **jamais reposer une question** déjà tranchée (tenir un registre des réponses et décisions). Demander aussi si l'utilisateur veut une **vérification pour passer d'un module à l'autre** (aucune, conseillée, obligatoire ; par exemple 3 questions par module) et **quand** il veut des évaluations (jamais, à la fin du parcours, à la fin de chaque module) : voir [Vérifications et évaluations](references/checkpoints-and-assessments.md). Après le prototype d'un module, **redemander un retour** avant de généraliser. Les préférences de présentation sont modifiables et ne remplacent pas une vérification de compréhension.
 
 ## Ressources à charger au bon moment
 
@@ -32,6 +32,9 @@ Lire seulement ce qui s’applique, jamais tout le dossier d’un coup.
 | Décision | Ressource |
 |---|---|
 | Choisir le format et interroger les préférences | [Entretien et échelle](references/intake-and-scaling.md) |
+| Poser des questions, personnaliser, recueillir des retours | [Questions et personnalisation](references/personalization-and-questions.md) |
+| Choisir avec l'utilisateur les vérifications de passage et le moment des évaluations | [Vérifications et évaluations](references/checkpoints-and-assessments.md) |
+| Trouver, télécharger et créditer des images d'illustration | [Illustrations](references/illustrations.md) |
 | Lire plusieurs PDF et vérifier leur couverture | [Corpus de sources](references/source-corpus.md) |
 | Définir les objectifs, dépendances et modules | [Parcours et niveaux](references/curriculum.md) |
 | Écrire pour débutants, analogies, indices et erreurs | [Pédagogie](references/pedagogy.md) |
@@ -44,6 +47,7 @@ Lire seulement ce qui s’applique, jamais tout le dossier d’un coup.
 | Préparer une épreuve, rendre le parcours cherchable, suivre l’évolution des PDF, produire des fiches et du hors connexion, outiller l’enseignant | [Extensions facultatives](references/extensions.md) |
 | Choisir la direction visuelle, les composants et l’accessibilité | [Interface](references/interface.md) |
 | Définir le format du contenu et les évolutions de progression | [Contrat de données](references/content-contract.md) |
+| Choisir une mémoire navigateur ou serveur, exporter et restaurer | [Mémoire persistante](references/persistent-memory.md) |
 | Créer les interactions, le stockage et l’intégration technique | [Implémentation](references/implementation.md) |
 | Vérifier les contenus et le site, puis publier si demandé | [Qualité et livraison](references/quality.md) |
 | Travailler sur les mathématiques ou les prédictions | [Maths et données](references/math-and-data.md) |
@@ -110,7 +114,7 @@ python3 <skill>/scripts/validate_course.py <nouveau-dossier>/course.json --allow
 
 Remplacer les exemples par le vrai parcours, puis valider sans `--allow-sample`. Les deux scripts n’utilisent que la bibliothèque standard Python ; `init_course.py` refuse d’écraser un dossier non vide et ne publie rien.
 
-Associer chaque réponse à l’identifiant et à la révision de sa question : un ancien index de réponse ne se lit jamais contre une nouvelle question. Distinguer visité, essayé, terminé, réussi avec aide et réussi sans aide. Le stockage local ne synchronise pas plusieurs appareils.
+Respecter les identifiants et révisions : ne jamais interpréter un ancien index de réponse contre une nouvelle question. Distinguer visité, essayé, terminé, réussi avec aide et réussi sans aide. Le stockage local n’est pas une synchronisation multi-appareils. Le starter propose une mémoire navigateur ou un adaptateur serveur avec révisions, export/import et backend SQLite facultatif : lire [Mémoire persistante](references/persistent-memory.md) si la reprise ou plusieurs appareils comptent. Distinguer validation restaurée et score mesuré ; une restauration ne fabrique ni réponses ni points.
 
 ### 6. Vérifier les deux produits : cours et logiciel
 
