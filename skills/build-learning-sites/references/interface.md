@@ -29,6 +29,8 @@ Pour un parcours débutant, viser généralement un texte de leçon autour de 18
 
 Réserver les polices expressives aux endroits où elles ne nuisent pas à la lecture. Préférer un chargement local ou une stratégie de repli fiable. Si une police est distribuée, inclure sa licence. Ne pas annoncer qu’une police corrige un trouble de lecture sans preuve.
 
+Pour les photos et schémas d’illustration, suivre [Illustrations](illustrations.md) (texte alternatif, crédit, copie locale).
+
 Les formules doivent rester lisibles et accompagnées d’une traduction. Les graphiques doivent conserver axes, unités, légende et résumé textuel utiles. Une image de texte seule se redimensionne et se lit mal.
 
 ## Accessibilité vérifiable

@@ -58,7 +58,7 @@ def validate_course(course, allow_sample=False):
             fail(f"{path}.{key}", "champ non pris en charge par le starter")
 
     c = obj(course, "course")
-    fields(c, {"schemaVersion", "id", "revision", "title", "description", "language", "sampleCourse", "passRatio", "modules", "sources", "advanceAfter"}, "course")
+    fields(c, {"schemaVersion", "id", "revision", "title", "description", "language", "sampleCourse", "passRatio", "modules", "sources", "advanceAfter", "moduleGate", "assessments"}, "course")
     if type(c.get("schemaVersion")) is not int or c["schemaVersion"] != 1:
         fail("course.schemaVersion", "version 1 requise")
     ident(c.get("id"), "course.id")
@@ -73,6 +73,20 @@ def validate_course(course, allow_sample=False):
         fail("course.passRatio", "nombre fini dans ]0, 1] requis")
     if "advanceAfter" in c and (type(c["advanceAfter"]) is not int or not 1 <= c["advanceAfter"] <= 10):
         fail("course.advanceAfter", "entier entre 1 et 10 requis")
+    assessments = c.get("assessments", "each-module")
+    if assessments not in ("each-module", "end", "never"):
+        fail("course.assessments", "each-module, end ou never")
+        assessments = "each-module"
+    gate_mode = "none"
+    if "moduleGate" in c:
+        gate = obj(c["moduleGate"], "course.moduleGate")
+        fields(gate, {"mode"}, "course.moduleGate")
+        gate_mode = gate.get("mode")
+        if gate_mode not in ("none", "recommended", "required"):
+            fail("course.moduleGate.mode", "none, recommended ou required")
+            gate_mode = "none"
+        if gate_mode != "none" and assessments != "each-module":
+            fail("course.moduleGate", "une vérification de passage exige assessments = each-module")
     sources = {}
     for si, raw_s in enumerate(array(c.get("sources", []), "course.sources")):
         sp = f"course.sources[{si}]"
@@ -127,7 +141,7 @@ def validate_course(course, allow_sample=False):
         for li, raw_l in enumerate(array(m.get("lessons"), f"{path}.lessons", 1)):
             lp = f"{path}.lessons[{li}]"
             lesson = obj(raw_l, lp)
-            fields(lesson, {"id", "title", "explanation", "example", "sourceRefs", "objectiveIds"}, lp)
+            fields(lesson, {"id", "title", "explanation", "example", "sourceRefs", "objectiveIds", "figure"}, lp)
             lid = ident(lesson.get("id"), f"{lp}.id")
             if lid in lessons:
                 fail(f"{lp}.id", "leçon dupliquée")
@@ -158,6 +172,25 @@ def validate_course(course, allow_sample=False):
                         fail(rp, "plage au-delà des pages de la source")
                 elif "toPage" in ref:
                     fail(rp, "toPage exige fromPage")
+            if "figure" in lesson:
+                fp = f"{lp}.figure"
+                fig = obj(lesson["figure"], fp)
+                fields(fig, {"src", "alt", "caption", "origin", "credit", "creditUrl", "license", "licenseUrl"}, fp)
+                src = fig.get("src")
+                if not isinstance(src, str) or not re.fullmatch(r"(?!/)(?!.*\.\.)[\w./-]+\.(png|jpe?g|webp|gif|svg)", src, re.I):
+                    fail(f"{fp}.src", "chemin relatif local vers une image png, jpg, webp, gif ou svg requis (pas d'URL distante)")
+                text(fig.get("alt"), f"{fp}.alt")
+                if "caption" in fig:
+                    text(fig["caption"], f"{fp}.caption")
+                origin = fig.get("origin", "external")
+                if origin not in ("original", "external"):
+                    fail(f"{fp}.origin", "original ou external")
+                elif origin == "external":
+                    text(fig.get("credit"), f"{fp}.credit")
+                    text(fig.get("license"), f"{fp}.license")
+                for key in ("creditUrl", "licenseUrl"):
+                    if key in fig and (not isinstance(fig[key], str) or not fig[key].startswith("https://")):
+                        fail(f"{fp}.{key}", "lien https requis")
             ex = obj(lesson.get("example"), f"{lp}.example")
             fields(ex, {"context", "steps", "result"}, f"{lp}.example")
             for key in ("context", "result"):
@@ -186,9 +219,10 @@ def validate_course(course, allow_sample=False):
         for key in ("instruction", "takeaway"):
             text(act.get(key), f"{path}.activity.{key}")
         covered = set()
+        practiced = set()
         levels = set()
         for bank in ("practice", "quiz"):
-            for qi, raw_q in enumerate(array(m.get(bank), f"{path}.{bank}", 1)):
+            for qi, raw_q in enumerate(array(m.get(bank), f"{path}.{bank}", 0 if bank == "quiz" and assessments != "each-module" else 1)):
                 qp = f"{path}.{bank}[{qi}]"
                 q = obj(raw_q, qp)
                 fields(q, {"id", "revision", "objectiveId", "difficulty", "kind", "prompt", "answer", "tolerance", "unit", "options", "hints", "explanation", "reviewLessonId"}, qp)
@@ -205,6 +239,8 @@ def validate_course(course, allow_sample=False):
                     fail(f"{qp}.objectiveId", "objectif inconnu dans ce module")
                 elif bank == "quiz":
                     covered.add(objective_id)
+                else:
+                    practiced.add(objective_id)
                 difficulty = q.get("difficulty")
                 if type(difficulty) is not int or difficulty not in (1, 2, 3):
                     fail(f"{qp}.difficulty", "difficulté entière 1, 2 ou 3 requise")
@@ -251,9 +287,16 @@ def validate_course(course, allow_sample=False):
                 text(criterion, f"{tp}.criteria[{ci}]")
             if len({x for x in criteria if isinstance(x, str)}) != len(criteria):
                 fail(f"{tp}.criteria", "critères d’auto-évaluation dupliqués")
-        if objectives - covered:
-            fail(f"{path}.quiz", "objectifs non évalués : " + ", ".join(sorted(objectives - covered)))
+        if assessments == "never" and m.get("quiz"):
+            fail(f"{path}.quiz", "assessments = never : aucun quiz attendu")
+        if m.get("quiz") or assessments == "each-module":
+            if objectives - covered:
+                fail(f"{path}.quiz", "objectifs non évalués : " + ", ".join(sorted(objectives - covered)))
+        elif objectives - practiced:
+            fail(f"{path}.practice", "objectifs sans exercice : " + ", ".join(sorted(objectives - practiced)))
 
+    if assessments == "end" and not any(isinstance(m, dict) and m.get("quiz") for m in module_list):
+        fail("course.assessments", "end : prévoir au moins un module avec une évaluation (par exemple un bilan final)")
     for mid, prereqs in graph.items():
         for parent in prereqs:
             if parent not in module_ids:

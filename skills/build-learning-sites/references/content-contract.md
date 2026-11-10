@@ -104,3 +104,11 @@ Un module peut déclarer :
 ```
 
 Le brouillon et les cases sont une auto-évaluation, indépendante du score du quiz. Le moteur conserve la consultation de l’exemple. La signature du défi comprend sa consigne, ses critères et son exemple : un changement conserve jusqu’à cinq anciens brouillons sans les réinterpréter contre la nouvelle tâche. Cette fonctionnalité reste facultative, notamment pour une micro-notion.
+
+## Figure d’une leçon (facultatif)
+
+Une leçon peut ajouter `figure: {src, alt, caption?, origin?, credit?, creditUrl?, license?, licenseUrl?}`. `src` est un chemin relatif local (png, jpg, webp, gif, svg), jamais une URL distante. `alt` est obligatoire. Une figure `external` (défaut) exige `credit` et `license` ; `origin: "original"` les rend facultatifs. Les liens sont en https. Voir [illustrations](illustrations.md).
+
+## Vérification de passage et moment des évaluations (facultatif)
+
+Racine : `assessments` vaut `each-module` (défaut), `end` ou `never` ; `moduleGate: {"mode": "none"|"recommended"|"required"}`. `never` : aucun quiz, objectifs couverts par les exercices. `end` : au moins un module (bilan) avec quiz. Un `moduleGate` autre que `none` exige `each-module` ; il s'appuie sur les `prerequisites` et le `passRatio`. Voir [vérifications et évaluations](checkpoints-and-assessments.md).
