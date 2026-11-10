@@ -33,7 +33,9 @@ Le nombre de documents ne fixe pas le nombre de modules. Les questions sur le bu
 - Conservation des résultats lors des changements de questions, sans réinterpréter les anciens index.
 - Interface responsive, navigation clavier, contrastes et mouvement réduit.
 - Recommandations d’intégration dans un site existant, un hub ou un VPS.
-- Starter statique fonctionnel et outils Python sans dépendance de paquet externe.
+- Starter statique fonctionnel, export/import et mémoire serveur SQLite facultative avec conflits de révision.
+- Seuil entier par module (`passCount`), bilan final avec couverture des objectifs et validations restaurées sans score inventé.
+- Outils Python sans dépendance de paquet externe.
 
 Les documents d’un utilisateur ne sont pas automatiquement publiés : l’inventaire et les textes extraits restent des fichiers de travail. La mise en ligne dépend de la demande et des accès réellement disponibles.
 
@@ -124,8 +126,23 @@ python3 skills/build-learning-sites/scripts/validate_course.py \
 node --check skills/build-learning-sites/assets/starter/app.js
 ```
 
-Les 40 tests couvrent notamment les références d’objectifs et de sources, les cycles de prérequis, les réponses incohérentes, les petits et grands formats, l’inventaire, les budgets de séance et les écritures non destructives. Des essais navigateur du starter vérifient également l’adaptation, les indices, la reprise, la mise à jour du contenu et les vues responsive. Une validation structurelle ne constitue pas une preuve de vérité scientifique ou une certification d’accessibilité.
+Les tests Python couvrent notamment les références d’objectifs et de sources, les cycles de prérequis, les réponses incohérentes, les petits et grands formats, l’inventaire, les budgets de séance et les écritures non destructives. Des essais navigateur du starter vérifient également l’adaptation, les indices, la reprise, la mise à jour du contenu et les vues responsive. Une validation structurelle ne constitue pas une preuve de vérité scientifique ou une certification d’accessibilité.
 
 ## Origine
 
 Le skill synthétise l’expérience d’un parcours de maths appliquées à la prédiction vélo. Il s’inspire aussi des principes de [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) et [Math Teacher](https://github.com/jamesrochabrun/skills/tree/main/skills/math-teacher), sans dépendre de leurs générateurs ni redistribuer leurs dépôts. Les ressources et les limites sont détaillées dans [les scénarios](skills/build-learning-sites/references/scenarios.md#provenance).
+
+## Mémoire persistante et évaluations
+
+Le mode navigateur reste le défaut. `init_course.py --storage server --endpoint /api/learning/progress` prépare le mode serveur ; le déploiement exige une API privée derrière l’authentification existante. Voir [mémoire persistante](skills/build-learning-sites/references/persistent-memory.md) pour SQLite, sauvegardes, migration, conflits, export/import et restauration. Aucun service n’est démarré par l’initialiseur.
+
+`passCount: 2` dans un module à trois questions exprime exactement 2/3. `passRatio` reste accepté pour les cours existants. Le mode d’évaluation finale exige un dernier module avec quiz, les prérequis de tous les modules précédents et des références `assesses` couvrant leurs objectifs. La couverture déclarée est vérifiée structurellement ; l’adéquation pédagogique des questions reste à relire.
+
+Les tests navigateur sont facultatifs et utilisent une installation Playwright existante :
+
+```bash
+node skills/build-learning-sites/scripts/test_starter.cjs
+# ou PLAYWRIGHT_MODULE=/chemin/vers/playwright node skills/build-learning-sites/scripts/test_starter.cjs
+```
+
+Ils vérifient les seuils, prérequis, restaurations, changements de questions, modes sans quiz/bilan final, reprise, conflits et erreurs réseau. Le serveur de test simule l’authentification ; l’intégration réelle doit vérifier sa session sur l’API. Les tests Python exercent le backend HTTP réel et SQLite.

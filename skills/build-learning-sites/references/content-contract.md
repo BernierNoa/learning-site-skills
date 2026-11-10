@@ -29,6 +29,7 @@ Champs : `id`, `revision`, `title`, `objective` (résumé), `prerequisites` (ide
 - `vocabulary` : objets `{ "term", "definition" }`.
 - `activity` : dans le starter, `{ "type": "mean" | "proportion" | "scenarios", "instruction", "takeaway" }`. Le type `scenarios` ajoute `scenarios: [{ "label", "output", "explanation" }, …]` pour comparer au moins deux situations rédigées. Il est présenté comme comparaison de cas, pas comme exécution réelle d’un moteur externe. Une nouvelle interaction demande une implémentation testée ; un type inconnu ne doit pas silencieusement afficher un faux simulateur.
 - `practice` et `quiz` : banques de questions avec identifiants globalement uniques.
+- `passCount` facultatif : nombre entier de bonnes réponses requis, entre 1 et la taille du quiz. Il prime sur le `passRatio` du cours ; à omettre si le module n’a pas de quiz.
 
 Les prérequis forment un graphe sans cycle. Ce sont par défaut des conseils d’ordre, pas des verrous d’accès. Chaque objectif doit être couvert par le quiz du module ou une vraie production évaluée ; le starter vérifie la couverture par les questions du quiz.
 
@@ -73,7 +74,7 @@ Un simple index de réponse stocké ne suffit pas : il faut savoir à quelle ver
 - Difficulté d’entraînement et suite de réussites indépendantes.
 - Objectifs récompensés une seule fois, si des points sont utilisés.
 
-Conserver le minimum utile. Le starter conserve au plus les vingt dernières tentatives archivées par module, sans identité ni envoi réseau. Pour une classe, les comptes, rôles, droits d’accès, suppression et conservation des données doivent être conçus explicitement ; le stockage local n’apporte pas ces garanties.
+Conserver le minimum utile. Le starter conserve au plus les vingt dernières tentatives archivées par module. Le mode navigateur n’envoie rien au serveur ; le mode serveur facultatif utilise l’identité authentifiée et transmet la progression à l’API du site. Pour une classe, les comptes, rôles, droits d’accès, suppression et conservation des données doivent être conçus explicitement ; le stockage local n’apporte pas ces garanties.
 
 ## Sources d’un cours documentaire
 
@@ -111,4 +112,12 @@ Une leçon peut ajouter `figure: {src, alt, caption?, origin?, credit?, creditUr
 
 ## Vérification de passage et moment des évaluations (facultatif)
 
-Racine : `assessments` vaut `each-module` (défaut), `end` ou `never` ; `moduleGate: {"mode": "none"|"recommended"|"required"}`. `never` : aucun quiz, objectifs couverts par les exercices. `end` : au moins un module (bilan) avec quiz. Un `moduleGate` autre que `none` exige `each-module` ; il s'appuie sur les `prerequisites` et le `passRatio`. Voir [vérifications et évaluations](checkpoints-and-assessments.md).
+Racine : `assessments` vaut `each-module` (défaut), `end` ou `never` ; `moduleGate: {"mode": "none"|"recommended"|"required"}`. `never` : aucun quiz, objectifs couverts par les exercices. `end` : seul le dernier module (bilan) a un quiz ; ses prérequis incluent tous les modules précédents. Les questions du bilan déclarent `assesses: [{moduleId, objectiveId}]` pour couvrir chaque objectif de ces modules ; le validateur contrôle les références et la couverture. `assesses` est réservé à ces questions. Un `moduleGate` autre que `none` exige `each-module` ; il s'appuie sur les `prerequisites` et le `passCount` du prérequis (ou le `passRatio` du cours en son absence). Voir [vérifications et évaluations](checkpoints-and-assessments.md).
+
+## Validation restaurée (progression)
+
+Un module peut conserver `restored: {"signature": "…", "reason": "Restauration demandée après perte de progression", "date": "2026-11-10"}`. La signature doit correspondre au quiz courant pour valider le prérequis. Cet enregistrement est conservé mais ne valide plus après changement de signature. L’interface distingue restauration et réussite mesurée ; aucun score ni réponse n’est ajouté par la restauration. Ces données décrivent un suivi personnel modifiable, pas une certification protégée contre la falsification.
+
+## Persistance configurable
+
+Racine facultative : `persistence: {"mode": "browser"}` (défaut) ou `persistence: {"mode": "server", "endpoint": "/academy/api/progress"}`. L’endpoint est un chemin absolu de même origine, sans nom d’hôte, paramètres, fragment ni segments ambigus. La base serveur est extérieure au répertoire public. Voir [mémoire persistante](persistent-memory.md) pour l’API, l’identité, les conflits et l’export/import. Le choix du mode serveur requiert une intégration effectivement déployée et testée ; déclarer le réglage ne déploie pas le backend.
