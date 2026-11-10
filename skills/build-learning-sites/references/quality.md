@@ -78,3 +78,12 @@ Charger les contrôles détaillés de [extensions.md](extensions.md) seulement p
 | [Préparation enseignant](extensions.md#espace-enseignant) | aperçu isolé des vrais résultats, publication cohérente et droits vérifiés si un espace privé existe |
 
 Un guide de conception ou une validation JSON ne prouve pas que ces fonctions ont été développées. La livraison distingue les ressources du skill des capacités réellement réalisées dans le site.
+
+## Images et personnalisation
+
+- Chaque image a un alt utile, un crédit visible, une licence compatible et un fichier local déployé ; le texte suffit sans elle.
+- Les préférences recueillies (ton, intérêts, couleurs, format) sont visibles dans le contenu livré, et les hypothèses non confirmées sont listées.
+
+## Mémoire et évaluations configurables
+
+Exécuter les tests Python du backend et les scénarios navigateur `scripts/test_starter.cjs` si Playwright est disponible. Vérifier reprise avec compte neuf, panne réseau puis rechargement, séparation des comptes, conflits d’écriture, import d’un autre cours refusé et restauration sans score. Sur l’intégration finale, tester réellement l’authentification du proxy. Vérifier les trois modes d’évaluation, seuil entier 2/3, lien direct vers un prérequis verrouillé et invalidation d’une ancienne réponse après modification du contenu.
