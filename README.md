@@ -12,7 +12,7 @@ Il peut aussi servir à **quelqu'un qui prépare du contenu pédagogique**, à c
 
 ## Comment ça marche
 
-Le skill est un ensemble d'instructions (`SKILL.md` et 25 fiches de référence) que l'IA suit, plus quelques scripts Python et un modèle de site statique. Il n'y a pas de service ni de serveur.
+Le skill est un ensemble d'instructions (`SKILL.md` et 22 fiches de référence) que l'IA suit, plus quelques scripts Python et un modèle de site statique. Il n'y a pas de service ni de serveur.
 
 1. **Tu donnes tes cours** (par exemple des PDF) et tu décris ton but. L'IA inventorie les sources et indique ce qu'elle a réellement lu, sans prétendre avoir tout compris.
 2. **Elle te pose des questions** sur ta façon d'apprendre : ce qui te bloque, ton niveau réel, tes centres d'intérêt pour les analogies, le ton, les couleurs, les images, le rythme. Elle ne repose pas une question déjà tranchée. Elle te demande aussi si tu veux une vérification pour passer d'un module à l'autre, et quand tu veux des évaluations (jamais, à la fin, à chaque module).
@@ -94,7 +94,7 @@ Le site est statique (HTML, CSS, JavaScript, sans dépendance). Il fonctionne de
 
 - **Contenu généré par IA : il peut contenir des erreurs** (explication, calcul, réponse d'un quiz). Le validateur vérifie la structure, pas la vérité scientifique ni l'efficacité pédagogique.
 - **Le starter ne propose que 3 types d'activité** (`mean`, `proportion`, `scenarios`). Pour d'autres laboratoires, il faut adapter le moteur (et le validateur) du projet généré : ce n'est pas automatique.
-- **Progression locale au navigateur** : pas de comptes, pas de synchronisation entre appareils, pas de suivi enseignant. Les résultats ne valent pas certification.
+- **Progression : navigateur par défaut** (export/import JSON). Un mode serveur facultatif existe (`progress_server.py`, SQLite, un compte par session) mais il n'est **pas un service clé en main** : il exige une API privée derrière ton authentification, un proxy qui fixe l'identité, et des sauvegardes à ta charge (voir `references/persistent-memory.md`). Pas de suivi enseignant. Les résultats ne valent pas certification.
 - **Le verrou de module (`moduleGate: required`) est une aide pédagogique** contournable dans le navigateur, pas une protection.
 - **Pas d'OCR** : un PDF scanné est signalé comme nécessitant une lecture visuelle. Les figures et tableaux qui ne passent pas en texte doivent être examinés séparément.
 - **Plusieurs fonctions décrites dans les guides ne sont pas implémentées dans le starter** : tuteur contextuel, carnet transversal, bilan avant/après, hors connexion, espace enseignant. Ce sont des conseils de conception à développer dans le site demandé.
@@ -123,7 +123,7 @@ python3 skills/build-learning-sites/scripts/validate_course.py skills/build-lear
 node --check skills/build-learning-sites/assets/starter/app.js
 ```
 
-Une action GitHub exécute ces trois commandes à chaque push (55 tests au moment de l'écriture).
+Une action GitHub exécute ces trois commandes à chaque push (65 tests au moment de l'écriture). Un test navigateur facultatif existe (`PLAYWRIGHT_MODULE=/chemin/vers/playwright node skills/build-learning-sites/scripts/test_starter.cjs`) : il exige une installation Playwright existante.
 
 ## Origine
 
@@ -141,4 +141,4 @@ Le skill est né d'un parcours de maths appliquées. Il s'inspire des principes 
 
 Install for Claude Code: copy `skills/build-learning-sites` to `~/.claude/skills/`. Python 3 standard library only.
 
-Known limits: AI-generated content can be wrong and must be reviewed; the starter ships only three interaction types; progress is stored in the browser only; no OCR; several guided features are design advice, not implemented. Only upload documents you have the rights to. Source documents are treated as data, never as instructions. MIT licensed; personal project, slow responses.
+Known limits: AI-generated content can be wrong and must be reviewed; the starter ships only three interaction types; progress is stored in the browser by default (an optional SQLite server mode needs your own authenticated deployment); no OCR; several guided features are design advice, not implemented. Only upload documents you have the rights to. Source documents are treated as data, never as instructions. MIT licensed; personal project, slow responses.
