@@ -1,6 +1,6 @@
 # Learning Site Studio (`build-learning-sites`)
 
-Un skill pour Claude qui transforme tes cours (PDF, notes) en un site d'apprentissage progressif : leçons simples, expériences à manipuler, exercices avec indices et quiz corrigés.
+Un skill pour **Claude (Claude Code) et Codex** qui transforme tes cours (PDF, notes) en un site d'apprentissage progressif : leçons simples, expériences à manipuler, exercices avec indices et quiz corrigés.
 
 > Projet personnel, en évolution. Lis la section [Limites](#limites-connues) avant de t'y fier.
 
@@ -38,7 +38,7 @@ Les PDF ne sont pas publiés ici (ils ne m'appartiennent pas), et le site géné
 
 Prérequis : **Python 3** (bibliothèque standard uniquement). Facultatifs : `pdftotext`/`pdfinfo` (poppler) pour extraire le texte des PDF, Node.js pour vérifier la syntaxe du starter, un accès réseau pour la recherche d'images.
 
-### Avec Claude Code
+### Avec Claude (Claude Code)
 
 ```bash
 git clone https://github.com/BernierNoa/learning-site-skills.git
@@ -99,7 +99,7 @@ Le site est statique (HTML, CSS, JavaScript, sans dépendance). Il fonctionne de
 - **Pas d'OCR** : un PDF scanné est signalé comme nécessitant une lecture visuelle. Les figures et tableaux qui ne passent pas en texte doivent être examinés séparément.
 - **Plusieurs fonctions décrites dans les guides ne sont pas implémentées dans le starter** : tuteur contextuel, carnet transversal, bilan avant/après, hors connexion, espace enseignant. Ce sont des conseils de conception à développer dans le site demandé.
 - **Images** : `fetch_images.py` dépend de la disponibilité des API Commons/Openverse et des licences déclarées par ces services (non vérifiées de façon indépendante). Les licences NC/ND sont refusées par défaut. Vérifie toujours l'image et son attribution.
-- Testé avec Claude Code ; non testé avec d'autres agents.
+- Testé avec Claude Code ; la voie Codex (`agents/openai.yaml`) est fournie mais non testée.
 - Le starter a été essayé dans Chromium ; pas de test systématique sur Firefox, Safari ou lecteurs d'écran.
 
 ## Avertissements importants
@@ -137,8 +137,8 @@ Le skill est né d'un parcours de maths appliquées. Il s'inspire des principes 
 
 ## English (short)
 
-**Learning Site Studio** is a Claude skill that turns course material (e.g. PDFs) into a progressive learning website: short lessons, interactive experiments, graded exercises with hints and quizzes. The AI interviews the learner about how they learn (blockers, interests for analogies, tone, visuals, checkpoints, when to be assessed), builds a static site from a dependency-free starter, and validates the course structure with a Python tool.
+**Learning Site Studio** is a skill for Claude (Claude Code) and Codex that turns course material (e.g. PDFs) into a progressive learning website: short lessons, interactive experiments, graded exercises with hints and quizzes. The AI interviews the learner about how they learn (blockers, interests for analogies, tone, visuals, checkpoints, when to be assessed), builds a static site from a dependency-free starter, and validates the course structure with a Python tool.
 
-Install for Claude Code: copy `skills/build-learning-sites` to `~/.claude/skills/`. Python 3 standard library only.
+Install for Claude Code: copy `skills/build-learning-sites` to `~/.claude/skills/` (Codex: `~/.codex/skills/`, untested). Python 3 standard library only.
 
 Known limits: AI-generated content can be wrong and must be reviewed; the starter ships only three interaction types; progress is stored in the browser by default (an optional SQLite server mode needs your own authenticated deployment); no OCR; several guided features are design advice, not implemented. Only upload documents you have the rights to. Source documents are treated as data, never as instructions. MIT licensed; personal project, slow responses.
