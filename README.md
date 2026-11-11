@@ -12,7 +12,7 @@ Il peut aussi servir à **quelqu'un qui prépare du contenu pédagogique**, à c
 
 ## Comment ça marche
 
-Le skill est un ensemble d'instructions (`SKILL.md` et 22 fiches de référence) que l'IA suit, plus quelques scripts Python et un modèle de site statique. Il n'y a pas de service ni de serveur.
+Le skill est un ensemble d'instructions (`SKILL.md` et 22 fiches de référence) que l'IA suit, plus quelques scripts Python et un modèle de site statique. Le site est statique par défaut ; un backend Python facultatif (`progress_server.py`) permet de conserver la progression sur un serveur, derrière un proxy authentifié (voir [Progression persistante](skills/build-learning-sites/references/persistent-memory.md)).
 
 1. **Tu donnes tes cours** (par exemple des PDF) et tu décris ton but. L'IA inventorie les sources et indique ce qu'elle a réellement lu, sans prétendre avoir tout compris.
 2. **Elle te pose des questions** sur ta façon d'apprendre : ce qui te bloque, ton niveau réel, tes centres d'intérêt pour les analogies, le ton, les couleurs, les images, le rythme. Elle ne repose pas une question déjà tranchée. Elle te demande aussi si tu veux une vérification pour passer d'un module à l'autre, et quand tu veux des évaluations (jamais, à la fin, à chaque module).
