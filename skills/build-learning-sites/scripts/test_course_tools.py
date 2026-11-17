@@ -49,6 +49,53 @@ class CourseToolsTests(unittest.TestCase):
         self.course["modules"][0]["quiz"][-1]["answer"] = 99
         self.assertTrue(any("hors bornes" in e for e in self.valid()["errors"]))
 
+    def text_question(self, **extra):
+        q = copy.deepcopy(self.course["modules"][0]["quiz"][0])
+        for key in ("options", "tolerance", "unit"):
+            q.pop(key, None)
+        q.update(kind="text", answer="3", code="<?php\n$a = 1 + 2;\necho $a;", **extra)
+        self.course["modules"][0]["quiz"][0] = q
+        return q
+
+    def test_text_question_with_code_is_valid(self):
+        self.text_question(alternatives=["trois"], caseSensitive=False)
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+
+    def test_text_question_rejects_numeric_or_choice_fields(self):
+        self.text_question(options=["a", "b"])
+        self.assertTrue(any("incompatible" in e for e in self.valid()["errors"]))
+
+    def test_alternatives_are_reserved_to_text_questions(self):
+        self.course["modules"][0]["quiz"][0]["alternatives"] = ["x"]
+        self.assertTrue(any("réservé aux réponses texte" in e for e in self.valid()["errors"]))
+
+    def trace_activity(self):
+        self.course["modules"][0]["activity"] = {
+            "type": "trace", "instruction": "Avance ligne par ligne.", "takeaway": "Une variable change à chaque affectation.",
+            "code": "$a = 1;\n$a = $a + 2;\necho $a;",
+            "steps": [
+                {"line": 1, "vars": {"$a": "1"}, "note": "On crée $a."},
+                {"line": 2, "vars": {"$a": "3"}, "note": "On ajoute 2."},
+                {"line": 3, "vars": {"$a": "3"}, "note": "On affiche.", "output": "3"},
+            ],
+        }
+        return self.course["modules"][0]["activity"]
+
+    def test_trace_activity_is_valid(self):
+        self.trace_activity()
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+
+    def test_trace_line_must_exist_in_code(self):
+        self.trace_activity()["steps"][1]["line"] = 9
+        self.assertTrue(any("numéro de ligne" in e for e in self.valid()["errors"]))
+
+    def test_trace_needs_two_steps_and_text_values(self):
+        activity = self.trace_activity()
+        activity["steps"][0]["vars"]["$a"] = 1
+        self.assertTrue(any("sous forme de texte" in e for e in self.valid()["errors"]))
+        activity["steps"] = activity["steps"][:1]
+        self.assertTrue(any("au moins 2" in e for e in self.valid()["errors"]))
+
     def test_bool_and_non_finite_are_not_numeric_answers(self):
         for value in [True, float("nan"), float("inf")]:
             with self.subTest(value=value):

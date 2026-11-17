@@ -27,9 +27,19 @@ Champs : `id`, `revision`, `title`, `objective` (résumé), `prerequisites` (ide
 - `objectives` : objets `{ "id": "calculer", "text": "Calculer une moyenne sur un cas nouveau." }`.
 - `lessons` : `{ "id", "title", "explanation", "example": { "context", "steps": ["…"], "result": "…" } }`.
 - `vocabulary` : objets `{ "term", "definition" }`.
-- `activity` : dans le starter, `{ "type": "mean" | "proportion" | "scenarios", "instruction", "takeaway" }`. Le type `scenarios` ajoute `scenarios: [{ "label", "output", "explanation" }, …]` pour comparer au moins deux situations rédigées. Il est présenté comme comparaison de cas, pas comme exécution réelle d’un moteur externe. Une nouvelle interaction demande une implémentation testée ; un type inconnu ne doit pas silencieusement afficher un faux simulateur.
+- `activity` : dans le starter, `{ "type": "mean" | "proportion" | "scenarios" | "trace", "instruction", "takeaway" }`. Le type `trace` (programmation) ajoute `code` (texte multiligne) et `steps: [{ "line", "vars": { "$a": "3" }, "note", "output"? }, …]` (au moins 2) : l'apprenant avance ligne par ligne et voit les variables et l'affichage évoluer. Les valeurs de `vars` sont du texte affiché ; chaque `line` doit exister dans `code`. Les valeurs sont écrites à la main : ce n'est pas un interpréteur. Le type `scenarios` ajoute `scenarios: [{ "label", "output", "explanation" }, …]` pour comparer au moins deux situations rédigées. Il est présenté comme comparaison de cas, pas comme exécution réelle d’un moteur externe. Une nouvelle interaction demande une implémentation testée ; un type inconnu ne doit pas silencieusement afficher un faux simulateur.
 - `practice` et `quiz` : banques de questions avec identifiants globalement uniques.
 - `passCount` facultatif : nombre entier de bonnes réponses requis, entre 1 et la taille du quiz. Il prime sur le `passRatio` du cours ; à omettre si le module n’a pas de quiz.
+
+### Questions sur du code et réponses texte
+
+Toute question peut porter un champ `code` (extrait affiché en bloc, à lire avant de répondre). Le type `kind: "text"` attend une réponse courte écrite, par exemple « que affiche ce script ? » :
+
+```json
+{ "kind": "text", "prompt": "Que affiche ce script ?", "code": "<?php\n$a = 1 + 2;\necho $a;", "answer": "3", "alternatives": ["trois"], "caseSensitive": false, "hints": ["…", "…"], "explanation": "…" }
+```
+
+La comparaison ignore les espaces en trop (et la casse si `caseSensitive` vaut `false`). Lister dans `alternatives` les formulations réellement équivalentes ; une réponse texte n'est pas évaluée sémantiquement, donc réserver ce type aux réponses courtes et non ambiguës, sinon préférer `choice`. `options`, `tolerance` sont refusés avec ce type ; `unit` reste facultatif (consigne affichée près du champ).
 
 Les prérequis forment un graphe sans cycle. Ce sont par défaut des conseils d’ordre, pas des verrous d’accès. Chaque objectif doit être couvert par le quiz du module ou une vraie production évaluée ; le starter vérifie la couverture par les questions du quiz.
 

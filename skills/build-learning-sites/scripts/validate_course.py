@@ -223,9 +223,9 @@ def validate_course(course, allow_sample=False):
             text(v.get("term"), f"{vp}.term")
             text(v.get("definition"), f"{vp}.definition")
         act = obj(m.get("activity"), f"{path}.activity")
-        fields(act, {"type", "instruction", "takeaway", "scenarios"}, f"{path}.activity")
-        if act.get("type") not in ("mean", "proportion", "scenarios"):
-            fail(f"{path}.activity.type", "interaction non implémentée dans le starter (mean, proportion ou scenarios)")
+        fields(act, {"type", "instruction", "takeaway", "scenarios", "code", "steps"}, f"{path}.activity")
+        if act.get("type") not in ("mean", "proportion", "scenarios", "trace"):
+            fail(f"{path}.activity.type", "interaction non implémentée dans le starter (mean, proportion, scenarios ou trace)")
         if act.get("type") == "scenarios":
             for si, raw_s in enumerate(array(act.get("scenarios"), f"{path}.activity.scenarios", 2)):
                 sp = f"{path}.activity.scenarios[{si}]"
@@ -235,6 +235,25 @@ def validate_course(course, allow_sample=False):
                     text(scenario.get(key), f"{sp}.{key}")
         elif "scenarios" in act:
             fail(f"{path}.activity.scenarios", "réservé au type scenarios")
+        if act.get("type") == "trace":
+            code = act.get("code")
+            if text(code, f"{path}.activity.code"):
+                line_count = len(code.split("\n"))
+                for si, raw_s in enumerate(array(act.get("steps"), f"{path}.activity.steps", 2)):
+                    sp = f"{path}.activity.steps[{si}]"
+                    step = obj(raw_s, sp)
+                    fields(step, {"line", "vars", "note", "output"}, sp)
+                    if type(step.get("line")) is not int or not 1 <= step["line"] <= line_count:
+                        fail(f"{sp}.line", "numéro de ligne entier dans le code requis")
+                    variables = obj(step.get("vars"), f"{sp}.vars")
+                    for name, value in variables.items():
+                        if not isinstance(value, str):
+                            fail(f"{sp}.vars.{name}", "valeur affichée sous forme de texte requise")
+                    text(step.get("note"), f"{sp}.note")
+                    if "output" in step and not isinstance(step["output"], str):
+                        fail(f"{sp}.output", "texte attendu")
+        elif "code" in act or "steps" in act:
+            fail(f"{path}.activity", "code et steps réservés au type trace")
         for key in ("instruction", "takeaway"):
             text(act.get(key), f"{path}.activity.{key}")
         covered = set()
@@ -244,7 +263,7 @@ def validate_course(course, allow_sample=False):
             for qi, raw_q in enumerate(array(m.get(bank), f"{path}.{bank}", 0 if bank == "quiz" and assessments != "each-module" else 1)):
                 qp = f"{path}.{bank}[{qi}]"
                 q = obj(raw_q, qp)
-                fields(q, {"id", "revision", "objectiveId", "difficulty", "kind", "prompt", "answer", "tolerance", "unit", "options", "hints", "explanation", "reviewLessonId", "assesses"}, qp)
+                fields(q, {"id", "revision", "objectiveId", "difficulty", "kind", "prompt", "answer", "tolerance", "unit", "options", "hints", "explanation", "reviewLessonId", "assesses", "code", "alternatives", "caseSensitive"}, qp)
                 if "assesses" in q:
                     if assessments != "end" or bank != "quiz" or mi != len(module_list) - 1:
                         fail(f"{qp}.assesses", "réservé aux questions du bilan final en mode end")
@@ -309,8 +328,24 @@ def validate_course(course, allow_sample=False):
                     for key in ("unit", "tolerance"):
                         if key in q:
                             fail(f"{qp}.{key}", "champ numérique incompatible avec un choix")
+                elif q.get("kind") == "text":
+                    text(q.get("answer"), f"{qp}.answer")
+                    if "alternatives" in q:
+                        for ai, alt in enumerate(array(q["alternatives"], f"{qp}.alternatives", 1)):
+                            text(alt, f"{qp}.alternatives[{ai}]")
+                    if "caseSensitive" in q and type(q["caseSensitive"]) is not bool:
+                        fail(f"{qp}.caseSensitive", "booléen attendu")
+                    for key in ("options", "tolerance"):
+                        if key in q:
+                            fail(f"{qp}.{key}", "champ incompatible avec une réponse texte")
                 else:
-                    fail(f"{qp}.kind", "number ou choice requis")
+                    fail(f"{qp}.kind", "number, choice ou text requis")
+                if "code" in q:
+                    text(q["code"], f"{qp}.code")
+                if q.get("kind") != "text":
+                    for key in ("alternatives", "caseSensitive"):
+                        if key in q:
+                            fail(f"{qp}.{key}", "réservé aux réponses texte")
         if "transferTask" in m:
             tp = f"{path}.transferTask"
             task = obj(m["transferTask"], tp)
