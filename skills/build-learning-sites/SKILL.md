@@ -98,6 +98,16 @@ Adapter cette structure au sujet : quatre onglets ou cinq questions ne se justif
 
 **Épreuves et fonctions complémentaires.** Pour préparer une épreuve, partir du programme et des annales disponibles, apprendre à décoder les consignes et distinguer barème d’entraînement et critères officiels. Pour un corpus long ou évolutif, prévoir si utile une recherche en mots courants et un suivi des changements de sources. Fiches à emporter, hors connexion et espace enseignant se choisissent séparément. Tout cela est détaillé dans les [extensions](references/extensions.md) ; le starter ne le fournit pas. Une petite notion se contente d’une consigne expliquée et d’une fiche imprimable.
 
+### 3 bis. Sortir du site générique
+
+Un site qui ressemble à tous les autres montre que ce que la personne a dit n'a pas servi. Avec le starter, exploiter ses options plutôt que livrer le squelette :
+
+- **Identité** : écrire `theme.css` (palette, typographie locale, rayon) d'après le sujet et les goûts exprimés, jamais les jetons verts par défaut ; renseigner `eyebrow`, `sidebar`, `startChoice`, `badges`.
+- **Fil rouge** : un projet concret (`project`) auquel chaque module contribue, formulé comme une question que la personne se pose.
+- **Chaque module** : `hook` (une situation ou énigme), `duration`, `tagline`, `group` ; une analogie tirée de ses centres d'intérêt, puis le vocabulaire technique ; une interaction qui change quelque chose d'explicable.
+- **Programmation** : `activity.type: "trace"` pour suivre les variables ligne par ligne, questions `kind: "text"` avec `code` (prédire la sortie, trouver l'erreur) en plus des choix ; jamais seulement des QCM de définitions.
+- **Intake** : relire les réponses déjà données (ton, intérêts, échéance, temps par jour) et les retrouver dans `description`, `eyebrow`, les accroches et le rythme proposé. Une information donnée et absente du résultat est un défaut.
+
 ### 4. Construire une interface qui laisse apprendre
 
 Choisir la direction visuelle (adulte ou enfantine) d’après le public, pas d’après le mot « ludique ». Définir jetons de couleur, typographie, espacements et états ; dans un site existant, réutiliser ses jetons et composants. Donner aux explications un corps lisible, une largeur mesurée et des commandes assez grandes.
