@@ -4,6 +4,8 @@
 
 Partir du public, du contexte et de la marque existante. Une personne adulte débutante a besoin de clarté et d’encouragement, pas nécessairement d’une esthétique enfantine. Utiliser une analogie sportive n’impose pas un décor de stade sur chaque écran.
 
+Avec le starter, l'identité se règle dans `assets/starter/theme.css` (jetons, polices locales, mode sombre) sans toucher au moteur : un site généré doit avoir sa propre palette et sa propre typographie, tirées du sujet et de ce que la personne a dit aimer, pas les jetons verts par défaut.
+
 Définir un petit système cohérent : fond, surface, texte principal, texte secondaire, action, information, succès, aide et erreur ; puis typographies, tailles, espacements, rayons, ombres et transitions. Dans une refonte, mapper ces rôles sur les jetons déjà présents.
 
 La hiérarchie met en avant : « où suis-je ? », « que vais-je apprendre ? », « que dois-je faire maintenant ? ». Un écran chargé de badges, statistiques et boutons peut cacher l’action pédagogique.

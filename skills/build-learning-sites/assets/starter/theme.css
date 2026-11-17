@@ -1,0 +1,5 @@
+/* Identité visuelle du parcours : seul fichier à adapter pour changer l'allure du site.
+   Redéfinir ici les jetons de :root (couleurs, rayon, police) ; garder les contrastes >= 4,5:1.
+   Polices : les héberger localement (dossier fonts/ + @font-face) et inclure leur licence. */
+:root{/* --bg:#f6f8f4; --accent:#256346; --font:'Source Sans 3',system-ui,sans-serif; */}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111a15;--surface:#18241d;--ink:#e6efe8;--muted:#a3b8aa;--accent:#7fd1a2;--on-accent:#0f2418;--soft:#223329;--line:#2e4236;--control:#70897a;--help:#f0c48a;--help-bg:#33271a;--error:#ff9a96;--focus:#ffc27a}}

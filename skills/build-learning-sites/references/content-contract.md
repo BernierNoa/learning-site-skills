@@ -31,6 +31,15 @@ Champs : `id`, `revision`, `title`, `objective` (résumé), `prerequisites` (ide
 - `practice` et `quiz` : banques de questions avec identifiants globalement uniques.
 - `passCount` facultatif : nombre entier de bonnes réponses requis, entre 1 et la taille du quiz. Il prime sur le `passRatio` du cours ; à omettre si le module n’a pas de quiz.
 
+### Coque « académie » (facultative)
+
+Tous ces champs sont optionnels ; sans eux le site garde l'accueil simple d'origine.
+
+- Cours : `eyebrow` (surtitre de l'accueil), `sidebar: true` (+ `sidebarTitle`) pour la navigation latérale sur grand écran, `startChoice: true` (+ `start: { steps: {title,text}, basics: {title,text} }` pour reformuler) pour le point de départ, `badges: true` pour quatre repères d'action (premier déclic, explorateur, en progression, sans filet : ils décrivent une action, pas une maîtrise), `project: { question | title, text, href?, linkLabel? }` pour le fil rouge (`href` en https).
+- Module : `duration` (« 15–20 min »), `tagline`, `group` (au moins deux valeurs différentes affichent des filtres), `hook` (accroche affichée au-dessus de l'objectif).
+- Choisir « J'ai quelques bases » place les modules encore intacts au niveau d'entraînement 2 ; ce choix reste modifiable et n'est pas un diagnostic.
+- Identité visuelle : adapter seulement `theme.css` (jetons de `:root`, polices locales, mode sombre fourni par défaut).
+
 ### Questions sur du code et réponses texte
 
 Toute question peut porter un champ `code` (extrait affiché en bloc, à lire avant de répondre). Le type `kind: "text"` attend une réponse courte écrite, par exemple « que affiche ce script ? » :

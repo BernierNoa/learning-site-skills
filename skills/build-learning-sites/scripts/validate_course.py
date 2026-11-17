@@ -58,7 +58,7 @@ def validate_course(course, allow_sample=False):
             fail(f"{path}.{key}", "champ non pris en charge par le starter")
 
     c = obj(course, "course")
-    fields(c, {"schemaVersion", "id", "revision", "title", "description", "language", "sampleCourse", "passRatio", "modules", "sources", "advanceAfter", "moduleGate", "assessments", "persistence"}, "course")
+    fields(c, {"schemaVersion", "id", "revision", "title", "description", "language", "sampleCourse", "passRatio", "modules", "sources", "advanceAfter", "moduleGate", "assessments", "persistence", "eyebrow", "startChoice", "start", "badges", "sidebar", "sidebarTitle", "project"}, "course")
     if type(c.get("schemaVersion")) is not int or c["schemaVersion"] != 1:
         fail("course.schemaVersion", "version 1 requise")
     ident(c.get("id"), "course.id")
@@ -87,6 +87,31 @@ def validate_course(course, allow_sample=False):
             gate_mode = "none"
         if gate_mode != "none" and assessments != "each-module":
             fail("course.moduleGate", "une vérification de passage exige assessments = each-module")
+    for key in ("startChoice", "badges", "sidebar"):
+        if key in c and type(c[key]) is not bool:
+            fail(f"course.{key}", "booléen attendu")
+    for key in ("eyebrow", "sidebarTitle"):
+        if key in c:
+            text(c[key], f"course.{key}")
+    if "start" in c:
+        start = obj(c["start"], "course.start")
+        fields(start, {"steps", "basics"}, "course.start")
+        for key, raw_o in start.items():
+            option = obj(raw_o, f"course.start.{key}")
+            fields(option, {"title", "text"}, f"course.start.{key}")
+            for sub in ("title", "text"):
+                text(option.get(sub), f"course.start.{key}.{sub}")
+    if "project" in c:
+        project = obj(c["project"], "course.project")
+        fields(project, {"title", "question", "text", "href", "linkLabel"}, "course.project")
+        text(project.get("text"), "course.project.text")
+        if not (isinstance(project.get("question"), str) and project["question"].strip()) and not (isinstance(project.get("title"), str) and project["title"].strip()):
+            fail("course.project", "question ou title requis")
+        for key in ("title", "question", "linkLabel"):
+            if key in project:
+                text(project[key], f"course.project.{key}")
+        if "href" in project and (not isinstance(project["href"], str) or not project["href"].startswith("https://")):
+            fail("course.project.href", "URL https explicite requise")
     if "persistence" in c:
         persistence = obj(c["persistence"], "course.persistence")
         fields(persistence, {"mode", "endpoint"}, "course.persistence")
@@ -123,7 +148,7 @@ def validate_course(course, allow_sample=False):
     for mi, raw in enumerate(module_list):
         path = f"course.modules[{mi}]"
         m = obj(raw, path)
-        fields(m, {"id", "revision", "title", "objective", "prerequisites", "objectives", "lessons", "vocabulary", "activity", "practice", "quiz", "transferTask", "passCount"}, path)
+        fields(m, {"id", "revision", "title", "objective", "prerequisites", "objectives", "lessons", "vocabulary", "activity", "practice", "quiz", "transferTask", "passCount", "duration", "tagline", "group", "hook"}, path)
         if "passCount" in m:
             quiz_size = len(m["quiz"]) if isinstance(m.get("quiz"), list) else 0
             if type(m["passCount"]) is not int or not 1 <= m["passCount"] <= quiz_size:
@@ -222,6 +247,9 @@ def validate_course(course, allow_sample=False):
             fields(v, {"term", "definition"}, vp)
             text(v.get("term"), f"{vp}.term")
             text(v.get("definition"), f"{vp}.definition")
+        for key in ("duration", "tagline", "group", "hook"):
+            if key in m:
+                text(m[key], f"{path}.{key}")
         act = obj(m.get("activity"), f"{path}.activity")
         fields(act, {"type", "instruction", "takeaway", "scenarios", "code", "steps"}, f"{path}.activity")
         if act.get("type") not in ("mean", "proportion", "scenarios", "trace"):

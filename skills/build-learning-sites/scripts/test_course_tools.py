@@ -89,6 +89,20 @@ class CourseToolsTests(unittest.TestCase):
         self.trace_activity()["steps"][1]["line"] = 9
         self.assertTrue(any("numéro de ligne" in e for e in self.valid()["errors"]))
 
+    def test_academy_shell_fields_are_valid_and_optional(self):
+        self.course.update(eyebrow="PHP · CONTRÔLE", startChoice=True, badges=True, sidebar=True,
+                           start={"basics": {"title": "Je connais", "text": "Niveau 2."}},
+                           project={"question": "Réussir le contrôle ?", "text": "Un fil rouge.", "href": "https://example.org/x"})
+        self.course["modules"][0].update(duration="15–20 min", tagline="Une idée", group="Bases", hook="Une accroche.")
+        self.assertTrue(self.valid()["valid"], self.valid()["errors"])
+
+    def test_academy_shell_rejects_unsafe_or_malformed_values(self):
+        self.course.update(sidebar="oui", project={"text": "x", "href": "javascript:alert(1)"})
+        errors = " ".join(self.valid()["errors"])
+        self.assertIn("booléen attendu", errors)
+        self.assertIn("URL https", errors)
+        self.assertIn("question ou title", errors)
+
     def test_trace_needs_two_steps_and_text_values(self):
         activity = self.trace_activity()
         activity["steps"][0]["vars"]["$a"] = 1
