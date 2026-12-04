@@ -1,8 +1,24 @@
 # Learning Site Studio (`build-learning-sites`)
 
-Un skill pour **Claude (Claude Code) et Codex** qui transforme tes cours (PDF, notes) en un site d'apprentissage progressif : leçons simples, expériences à manipuler, exercices avec indices et quiz corrigés.
+[![Validate](https://github.com/BernierNoa/learning-site-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/BernierNoa/learning-site-skills/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Python 3 stdlib](https://img.shields.io/badge/Python-3%20(stdlib%20only)-3776AB)
 
-> Projet personnel, en évolution. Lis la section [Limites](#limites-connues) avant de t'y fier.
+Un skill pour **Claude Code**, **Antigravity (`agy`)** et **Codex** qui transforme des cours (PDF, notes) en un site d'apprentissage progressif : leçons simples, expériences à manipuler, exercices avec indices gradués et quiz corrigés.
+
+> **Écosystème** : ce skill s'utilise seul depuis ton assistant IA en ligne de commande, ou piloté de bout en bout par la plateforme web [**Learning Labs**](https://github.com/BernierNoa/learning-labs) (interface React, API Fastify, file SQLite, SSE, serveur MCP et multi-agents).
+>
+> Projet personnel, en évolution. Lis la section [Limites connues](#limites-connues) avant de t'y fier.
+
+## Aperçu du starter de démonstration
+
+Le starter inclus (`skills/build-learning-sites/assets/starter/`) est un site statique autonome (HTML, CSS, JavaScript sans dépendance) avec un cours de démonstration libre de droits.
+
+- **Démo statique (GitHub Pages)** : [`https://berniernoa.github.io/learning-site-skills/`](https://berniernoa.github.io/learning-site-skills/) *(active dès le déploiement Pages)*
+
+| Page d'accueil du parcours | Laboratoire interactif d'un module |
+|---|---|
+| ![Accueil du starter](docs/images/starter-accueil-desktop.png) | ![Laboratoire interactif du starter](docs/images/starter-labo-desktop.png) |
 
 ## Le problème et pour qui
 
@@ -12,13 +28,13 @@ Il peut aussi servir à **quelqu'un qui prépare du contenu pédagogique**, à c
 
 ## Comment ça marche
 
-Le skill est un ensemble d'instructions (`SKILL.md` et 22 fiches de référence) que l'IA suit, plus quelques scripts Python et un modèle de site statique. Le site est statique par défaut ; un backend Python facultatif (`progress_server.py`) permet de conserver la progression sur un serveur, derrière un proxy authentifié (voir [Progression persistante](skills/build-learning-sites/references/persistent-memory.md)).
+Le skill est un ensemble d'instructions (`SKILL.md` et 22 fiches de référence) que l'IA suit, complété par des scripts Python (bibliothèque standard uniquement) et un modèle de site statique. Le site est statique par défaut ; un backend Python facultatif (`progress_server.py`) permet de conserver la progression sur un serveur derrière un proxy authentifié (voir [Progression persistante](skills/build-learning-sites/references/persistent-memory.md)).
 
 1. **Tu donnes tes cours** (par exemple des PDF) et tu décris ton but. L'IA inventorie les sources et indique ce qu'elle a réellement lu, sans prétendre avoir tout compris.
 2. **Elle te pose des questions** sur ta façon d'apprendre : ce qui te bloque, ton niveau réel, tes centres d'intérêt pour les analogies, le ton, les couleurs, les images, le rythme. Elle ne repose pas une question déjà tranchée. Elle te demande aussi si tu veux une vérification pour passer d'un module à l'autre, et quand tu veux des évaluations (jamais, à la fin, à chaque module).
 3. **Elle découpe le cours en modules** selon les dépendances entre notions (pas un PDF = un module).
-4. **Elle génère le site** à partir d'un modèle statique : leçons en petites étapes, laboratoire interactif, exercices à trois niveaux avec indices gradués, quiz, progression enregistrée dans le navigateur.
-5. **Elle valide** le contenu avec `validate_course.py` (structure, objectifs couverts, cycles de prérequis) et vérifie le rendu. Tu relis et tu ajustes.
+4. **Elle génère le site** à partir du starter statique : leçons en petites étapes, laboratoire interactif (maths, proportions, scénarios ou exécution pas à pas de code), exercices à trois niveaux avec indices gradués, quiz, coque « académie » facultative (barre latérale, point de départ, filtres, badges, fil rouge) et progression enregistrée dans le navigateur.
+5. **Elle valide** le contenu avec `validate_course.py` (structure, objectifs couverts, cycles de prérequis, sécurité des champs) et vérifie le rendu. Tu relis et tu ajustes.
 
 ## Exemple concret (réel)
 
@@ -28,17 +44,15 @@ Le skill est un ensemble d'instructions (`SKILL.md` et 22 fiches de référence)
 
 **Ce qui a été vérifié** : le validateur passe (`Cours valide : 10 module(s), 101 question(s)`), les 10 modules et leurs laboratoires s'affichent dans Chromium en largeur mobile (390 px) sans erreur de console.
 
-**Ce qui n'a pas été vérifié** : aucun apprenant n'a testé le site ; je n'ai pas relu à la main tous les résultats numériques ; les figures des PDF (arbres, graphes) n'ont pas été examinées.
+**Ce qui n'a pas été vérifié** : aucun apprenant n'a testé le site ; tous les résultats numériques n'ont pas été relus à la main ; les figures des PDF (arbres, graphes) n'ont pas été examinées.
 
-Les PDF ne sont pas publiés ici (ils ne m'appartiennent pas), et le site généré n'est pas public.
-
-> TODO : ajouter une capture ou une démo publique construite à partir d'un cours libre de droits.
+Les PDF ne sont pas publiés ici (ils appartiennent à leur auteur), et le site généré n'est pas public.
 
 ## Installation
 
 Prérequis : **Python 3** (bibliothèque standard uniquement). Facultatifs : `pdftotext`/`pdfinfo` (poppler) pour extraire le texte des PDF, Node.js pour vérifier la syntaxe du starter, un accès réseau pour la recherche d'images.
 
-### Avec Claude (Claude Code)
+### Avec Claude Code
 
 ```bash
 git clone https://github.com/BernierNoa/learning-site-skills.git
@@ -53,15 +67,20 @@ Utilise le skill build-learning-sites pour créer un parcours à partir de ces P
 Pose-moi les questions utiles sur ma façon d'apprendre avant de commencer.
 ```
 
-(Si tu as déjà une version du skill, sauvegarde-la avant de la remplacer.)
+*(Si tu as déjà une version du skill, sauvegarde-la avant de la remplacer.)*
+
+### Avec Antigravity (`agy`)
+
+```bash
+mkdir -p ~/.gemini/config/skills
+cp -r learning-site-skills/skills/build-learning-sites ~/.gemini/config/skills/
+```
 
 ### Avec Codex
 
-Le dépôt contient `skills/build-learning-sites/agents/openai.yaml` pour Codex (dossier de skills généralement `~/.codex/skills/`). **Je n'ai pas testé cette voie.**
+Le dépôt contient `skills/build-learning-sites/agents/openai.yaml` pour Codex (dossier de skills généralement `~/.codex/skills/`). **Voie non testée directement.**
 
 ## Utiliser les scripts seuls
-
-Testés depuis une copie propre du dépôt (init, validation, aperçu, séance ; la recherche d’images a été testée en réel sur Commons et Openverse) :
 
 ```bash
 S=skills/build-learning-sites/scripts
@@ -84,22 +103,22 @@ python3 $S/fetch_images.py download --results res.json --index 1 --dest ./mon-pa
 python3 $S/plan_session.py skills/build-learning-sites/assets/session-plan.example.json --minutes 10
 ```
 
-Les scripts n'écrasent pas les fichiers existants. L'inventaire sur de vrais PDF n'a pas été relancé lors de cette vérification du README (il est couvert par les tests unitaires).
+Les scripts n'écrasent pas les fichiers existants.
 
 ## Le site généré
 
-Le site est statique (HTML, CSS, JavaScript, sans dépendance). Il fonctionne derrière n'importe quel serveur de fichiers. L'intégration à un site existant, un hub ou un VPS est décrite dans les références mais dépend de ta configuration.
+Le site est statique (HTML, CSS, JavaScript, sans dépendance). Il fonctionne derrière n'importe quel serveur de fichiers statiques ou GitHub Pages.
 
 ## Limites connues
 
 - **Contenu généré par IA : il peut contenir des erreurs** (explication, calcul, réponse d'un quiz). Le validateur vérifie la structure, pas la vérité scientifique ni l'efficacité pédagogique.
-- **Le starter ne propose que 3 types d'activité** (`mean`, `proportion`, `scenarios`). Pour d'autres laboratoires, il faut adapter le moteur (et le validateur) du projet généré : ce n'est pas automatique.
+- **Le starter propose 4 types d'activité** (`mean`, `proportion`, `scenarios`, `trace` pour l'exécution pas à pas de code), des questions numériques/QCM/texte-code et une coque « académie » facultative. Pour d'autres laboratoires sur mesure, il faut étendre le moteur (et le validateur) du projet généré : ce n'est pas automatique.
 - **Progression : navigateur par défaut** (export/import JSON). Un mode serveur facultatif existe (`progress_server.py`, SQLite, un compte par session) mais il n'est **pas un service clé en main** : il exige une API privée derrière ton authentification, un proxy qui fixe l'identité, et des sauvegardes à ta charge (voir `references/persistent-memory.md`). Pas de suivi enseignant. Les résultats ne valent pas certification.
 - **Le verrou de module (`moduleGate: required`) est une aide pédagogique** contournable dans le navigateur, pas une protection.
 - **Pas d'OCR** : un PDF scanné est signalé comme nécessitant une lecture visuelle. Les figures et tableaux qui ne passent pas en texte doivent être examinés séparément.
 - **Plusieurs fonctions décrites dans les guides ne sont pas implémentées dans le starter** : tuteur contextuel, carnet transversal, bilan avant/après, hors connexion, espace enseignant. Ce sont des conseils de conception à développer dans le site demandé.
 - **Images** : `fetch_images.py` dépend de la disponibilité des API Commons/Openverse et des licences déclarées par ces services (non vérifiées de façon indépendante). Les licences NC/ND sont refusées par défaut. Vérifie toujours l'image et son attribution.
-- Testé avec Claude Code ; la voie Codex (`agents/openai.yaml`) est fournie mais non testée.
+- Testé avec Claude Code et Antigravity (`agy`) ; la voie Codex (`agents/openai.yaml`) est fournie mais non testée.
 - Le starter a été essayé dans Chromium ; pas de test systématique sur Firefox, Safari ou lecteurs d'écran.
 
 ## Avertissements importants
@@ -121,9 +140,10 @@ Signaler une faille : voir [SECURITY.md](SECURITY.md).
 python3 -m unittest discover -s skills/build-learning-sites/scripts -p 'test_*.py'
 python3 skills/build-learning-sites/scripts/validate_course.py skills/build-learning-sites/assets/starter/course.json --allow-sample
 node --check skills/build-learning-sites/assets/starter/app.js
+node --check skills/build-learning-sites/assets/starter/memory.js
 ```
 
-Une action GitHub exécute ces trois commandes à chaque push (65 tests au moment de l'écriture). Un test navigateur facultatif existe (`PLAYWRIGHT_MODULE=/chemin/vers/playwright node skills/build-learning-sites/scripts/test_starter.cjs`) : il exige une installation Playwright existante.
+Une action GitHub exécute ces vérifications à chaque push (**73 tests** unitaires Python). Des tests navigateur Playwright facultatifs existent également (`test_starter.cjs`, `test_starter_code.cjs`, `test_starter_shell.cjs`).
 
 ## Origine
 
@@ -137,8 +157,9 @@ Le skill est né d'un parcours de maths appliquées. Il s'inspire des principes 
 
 ## English (short)
 
-**Learning Site Studio** is a skill for Claude (Claude Code) and Codex that turns course material (e.g. PDFs) into a progressive learning website: short lessons, interactive experiments, graded exercises with hints and quizzes. The AI interviews the learner about how they learn (blockers, interests for analogies, tone, visuals, checkpoints, when to be assessed), builds a static site from a dependency-free starter, and validates the course structure with a Python tool.
+**Learning Site Studio** (`build-learning-sites`) is an agent skill for **Claude Code**, **Antigravity (`agy`)**, and **Codex** that turns course material (PDFs, notes) into a progressive, interactive learning website: short lessons, hands-on experiments, graded exercises with hints, and quizzes.
 
-Install for Claude Code: copy `skills/build-learning-sites` to `~/.claude/skills/` (Codex: `~/.codex/skills/`, untested). Python 3 standard library only.
-
-Known limits: AI-generated content can be wrong and must be reviewed; the starter ships only three interaction types; progress is stored in the browser by default (an optional SQLite server mode needs your own authenticated deployment); no OCR; several guided features are design advice, not implemented. Only upload documents you have the rights to. Source documents are treated as data, never as instructions. MIT licensed; personal project, slow responses.
+- **Companion platform**: orchestrated end-to-end by [**Learning Labs**](https://github.com/BernierNoa/learning-labs) (React + Fastify + SQLite + worker + SSE + MCP).
+- **Install**: copy `skills/build-learning-sites` into `~/.claude/skills/` (Claude Code), `~/.gemini/config/skills/` (Antigravity), or `~/.codex/skills/` (Codex, untested). Python 3 standard library only.
+- **Starter**: dependency-free static HTML/CSS/JS supporting 4 interactive activity types (`mean`, `proportion`, `scenarios`, `trace` for step-by-step code execution), numeric/MCQ/text-code questions, an optional academy shell (sidebar, start-level choice, filters, badges, project thread), and a Python schema/integrity validator (`validate_course.py`, 73 unit tests).
+- **Known limits**: AI-generated content can be wrong and must be reviewed; progress is stored in the browser by default (an optional SQLite server requires your own authenticated reverse proxy); no OCR; several guided features are design advice rather than built-in starter code. Source documents are treated strictly as untrusted data. MIT licensed.
