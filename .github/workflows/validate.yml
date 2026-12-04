@@ -15,4 +15,6 @@ jobs:
       - name: Validate the demonstration course
         run: python3 skills/build-learning-sites/scripts/validate_course.py skills/build-learning-sites/assets/starter/course.json --allow-sample
       - name: Check JavaScript syntax
-        run: node --check skills/build-learning-sites/assets/starter/app.js
+        run: |
+          node --check skills/build-learning-sites/assets/starter/app.js
+          node --check skills/build-learning-sites/assets/starter/memory.js
