@@ -21,6 +21,12 @@ Le starter inclus (`skills/build-learning-sites/assets/starter/`) est un site st
 |---|---|
 | ![Accueil du starter](docs/images/starter-accueil-desktop.png) | ![Laboratoire interactif du starter](docs/images/starter-labo-desktop.png) |
 
+Et le résultat du skill sur un vrai parcours, la démo « Python, ligne par ligne » (thème dédié, exécution pas à pas du code) :
+
+| Accueil de la démo | Exécution pas à pas d'une boucle |
+|---|---|
+| ![Accueil de la démo Python, ligne par ligne](docs/images/demo-accueil-desktop.png) | ![Exécution pas à pas dans la démo](docs/images/demo-trace-desktop.png) |
+
 ## Le problème et pour qui
 
 Quand un cours te paraît incompréhensible, le relire ne suffit pas toujours. Ce skill s'adresse à **une personne qui apprend seule** (étudiant, autodidacte) et qui veut un parcours construit **à partir de ses propres documents**, expliqué depuis zéro, avec les exemples et les analogies qu'elle aime (football, cuisine, jeux…).
