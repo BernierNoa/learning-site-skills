@@ -14,6 +14,12 @@ jobs:
         run: python3 -m unittest discover -s skills/build-learning-sites/scripts -p 'test_*.py'
       - name: Validate the demonstration course
         run: python3 skills/build-learning-sites/scripts/validate_course.py skills/build-learning-sites/assets/starter/course.json --allow-sample
+      - name: Validate the generated demo course (no sample flag)
+        run: python3 skills/build-learning-sites/scripts/validate_course.py demo/course.json
+      - name: Check the demo is in sync with its generator (also runs every code sample)
+        run: |
+          python3 demo/build_course.py /tmp/demo-course.json
+          diff -u demo/course.json /tmp/demo-course.json
       - name: Check JavaScript syntax
         run: |
           node --check skills/build-learning-sites/assets/starter/app.js

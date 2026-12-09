@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "skills/build-learning-sites/assets/starter/**"
+      - "demo/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -26,8 +27,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Assemble the site (starter at the root, generated demo under /demo)
+        run: |
+          mkdir -p _site/demo
+          cp -r skills/build-learning-sites/assets/starter/. _site/
+          cp -r skills/build-learning-sites/assets/starter/. _site/demo/
+          cp demo/course.json demo/theme.css _site/demo/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: skills/build-learning-sites/assets/starter
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
