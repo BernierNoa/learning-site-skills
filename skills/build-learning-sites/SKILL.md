@@ -3,7 +3,7 @@ name: build-learning-sites
 description: "Concevoir, créer ou refondre un site d’apprentissage interactif, d’une micro-notion (« explique-moi la médiane ») à un parcours complet construit à partir de PDF ou de cours. Utiliser dès que la demande vise un site pour apprendre, réviser ou faire apprendre : « crée un cours / une académie / un site de révision sur… », « transforme ces PDF en parcours », « ajoute des exercices, des indices ou un quiz corrigé », « améliore la pédagogie de ma plateforme », « prépare-moi à cette épreuve ». Couvre objectifs, modules, expériences interactives, exercices progressifs, évaluations corrigées, fiches et hors connexion. Hors périmètre : site vitrine, blog, simple explication en conversation sans site."
 ---
 
-# Learning Site Studio
+# Learning Site Skills
 
 Construire un site qui aide réellement une personne à comprendre, essayer et réutiliser une notion. L’interface soutient l’apprentissage ; la quantité de texte, de points ou de clics ne prouve pas la compréhension.
 

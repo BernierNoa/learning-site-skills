@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a Learning Site Studio course using only the Python standard library."""
+"""Validate a Learning Site Skills course using only the Python standard library."""
 import argparse
 import json
 import math

@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-UA = "learning-site-studio/1.0 (image helper; https://github.com/BernierNoa/learning-site-skills)"
+UA = "learning-site-skills/1.0 (image helper; https://github.com/BernierNoa/learning-site-skills)"
 MAX_BYTES = 6 * 1024 * 1024
 TIMEOUT = 20
 EXT = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif", "image/svg+xml": ".svg"}

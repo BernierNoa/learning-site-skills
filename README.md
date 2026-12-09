@@ -1,5 +1,6 @@
-# Learning Site Studio (`build-learning-sites`)
+# Learning Site Skills (`build-learning-sites`)
 
+> **Nom du dépôt et nom du skill.** Ce dépôt s'appelle *Learning Site Skills* ; le skill qu'il contient s'installe sous le nom `build-learning-sites` (c'est ce nom que l'assistant IA charge).
 [![Validate](https://github.com/BernierNoa/learning-site-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/BernierNoa/learning-site-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3 stdlib](https://img.shields.io/badge/Python-3%20(stdlib%20only)-3776AB)
@@ -164,7 +165,7 @@ Le skill est né d'un parcours de maths appliquées. Il s'inspire des principes 
 
 ## English (short)
 
-**Learning Site Studio** (`build-learning-sites`) is an agent skill for **Claude Code**, **Antigravity (`agy`)**, and **Codex** that turns course material (PDFs, notes) into a progressive, interactive learning website: short lessons, hands-on experiments, graded exercises with hints, and quizzes.
+**Learning Site Skills** (`build-learning-sites`) is an agent skill for **Claude Code**, **Antigravity (`agy`)**, and **Codex** that turns course material (PDFs, notes) into a progressive, interactive learning website: short lessons, hands-on experiments, graded exercises with hints, and quizzes.
 
 - **Companion platform**: orchestrated end-to-end by [**Learning Labs**](https://github.com/BernierNoa/learning-labs) (React + Fastify + SQLite + worker + SSE + MCP).
 - **Install**: copy `skills/build-learning-sites` into `~/.claude/skills/` (Claude Code), `~/.gemini/config/skills/` (Antigravity), or `~/.codex/skills/` (Codex, untested). Python 3 standard library only.

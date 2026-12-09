@@ -1,4 +1,4 @@
 interface:
-  display_name: "Learning Site Studio"
+  display_name: "Learning Site Skills"
   short_description: "Sites pédagogiques, modules, exercices et quiz"
   default_prompt: "Utilise $build-learning-sites pour créer un site d’apprentissage progressif, accessible et interactif sur le sujet demandé."
