@@ -1,0 +1,4 @@
+/* Identité « soir de match » : craie chaude + bleu nuit, accent orange brûlé.
+   Contrastes vérifiés >= 4,5:1 (texte) et >= 3:1 (contrôles). Polices système : rien à héberger. */
+:root{--bg:#f7f4ee;--surface:#fff;--ink:#1b2433;--muted:#566074;--accent:#b4430d;--on-accent:#fff;--soft:#fbe9dc;--line:#e4dccf;--control:#7a7f8c;--help:#6b4300;--help-bg:#fdf1d6;--error:#a12a2a;--focus:#1d4ed8;--radius:14px;--font:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;--code-bg:#141b2b;--code-ink:#e9eefb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111622;--surface:#1a2130;--ink:#e8ecf4;--muted:#a8b2c6;--accent:#f4a261;--on-accent:#2a1403;--soft:#2a2f45;--line:#2f3a54;--control:#8591ad;--help:#f2c987;--help-bg:#33281a;--error:#ff9d97;--focus:#8fb4ff;--code-bg:#0b101b;--code-ink:#e9eefb}}

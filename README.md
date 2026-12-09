@@ -14,7 +14,8 @@ Un skill pour **Claude Code**, **Antigravity (`agy`)** et **Codex** qui transfor
 
 Le starter inclus (`skills/build-learning-sites/assets/starter/`) est un site statique autonome (HTML, CSS, JavaScript sans dépendance) avec un cours de démonstration libre de droits.
 
-- **Démo statique (GitHub Pages)** : [`https://berniernoa.github.io/learning-site-skills/`](https://berniernoa.github.io/learning-site-skills/) *(active dès le déploiement Pages)*
+- **Parcours généré de bout en bout (GitHub Pages)** : [`Python, ligne par ligne`](https://berniernoa.github.io/learning-site-skills/demo/) : 3 modules, 20 questions, exécution pas à pas de code, thème dédié. Contenu original, extraits de code exécutés et vérifiés par le CI ; voir [`demo/`](demo/README.md) pour ce qui est vérifié ou non.
+- **Starter brut (GitHub Pages)** : [`https://berniernoa.github.io/learning-site-skills/`](https://berniernoa.github.io/learning-site-skills/)
 
 | Page d'accueil du parcours | Laboratoire interactif d'un module |
 |---|---|
@@ -46,7 +47,7 @@ Le skill est un ensemble d'instructions (`SKILL.md` et 22 fiches de référence)
 
 **Ce qui n'a pas été vérifié** : aucun apprenant n'a testé le site ; tous les résultats numériques n'ont pas été relus à la main ; les figures des PDF (arbres, graphes) n'ont pas été examinées.
 
-Les PDF ne sont pas publiés ici (ils appartiennent à leur auteur), et le site généré n'est pas public.
+Les PDF ne sont pas publiés ici (ils appartiennent à leur auteur), et ce site généré n'est pas public. Pour voir un parcours complet généré par le skill, ouvre la [démo « Python, ligne par ligne »](https://berniernoa.github.io/learning-site-skills/demo/) (contenu original écrit pour l'occasion).
 
 ## Installation
 
